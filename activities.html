@@ -1,4 +1,519 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Explore the extracurricular activities, ULAB TV productions, media work and professional experience of MD. Shamim Hossain (Sohag).">
+
+  <meta name="theme-color" content="#10002B">
+
+  <title>Extracurricular Activities | MD. Shamim Hossain (Sohag)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* ===================================
+       ACTIVITIES PAGE STYLES
+    =================================== */
+
+    .activities-hero {
+      position: relative;
+      display: flex;
+      min-height: 570px;
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        linear-gradient(90deg, rgba(16,0,43,.96), rgba(36,0,70,.72), rgba(16,0,43,.3)),
+        url("assets/images/hero-background.jpg") center/cover no-repeat;
+    }
+
+    .activities-hero::after {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      content: "";
+      background: linear-gradient(0deg, #10002B, transparent 45%);
+    }
+
+    .activities-hero-content {
+      padding-top: 110px;
+      padding-bottom: 90px;
+    }
+
+    .activities-hero h1 {
+      max-width: 950px;
+      margin-bottom: 22px;
+      color: #fff;
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 900;
+      letter-spacing: -.07em;
+      line-height: 1.08;
+    }
+
+    .activities-hero h1 span {
+      color: var(--purple-300);
+    }
+
+    .activities-hero p:not(.eyebrow) {
+      max-width: 650px;
+      color: rgba(255,255,255,.82);
+      font-size: 1.05rem;
+      line-height: 1.9;
+    }
+
+    .activities-breadcrumb {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+      color: var(--purple-200);
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .activities-breadcrumb a {
+      color: rgba(255,255,255,.75);
+    }
+
+    .activities-breadcrumb a:hover {
+      color: #fff;
+    }
+
+    /* Certificate */
+
+    .certificate-section {
+      padding: 100px 0;
+      background:
+        radial-gradient(ellipse at 90% 10%, rgba(123,44,191,.16), transparent 38%),
+        #10002B;
+    }
+
+    .certificate-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 25px;
+      margin-bottom: 35px;
+    }
+
+    .certificate-heading h2 {
+      margin-bottom: 12px;
+    }
+
+    .certificate-heading p:not(.eyebrow) {
+      color: var(--text-muted);
+      font-size: .9rem;
+    }
+
+    .certificate-viewer {
+      height: 850px;
+      overflow: hidden;
+      border: 1px solid rgba(224,170,255,.3);
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 25px 70px rgba(0,0,0,.35),
+                  0 0 35px rgba(157,78,221,.12);
+    }
+
+    .certificate-viewer iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #fff;
+    }
+
+    .certificate-fallback {
+      margin-top: 17px;
+      color: var(--text-muted);
+      font-size: .82rem;
+      text-align: center;
+    }
+
+    .certificate-fallback a {
+      color: var(--purple-200);
+      text-decoration: underline;
+    }
+
+    /* Video Sections */
+
+    .video-section {
+      position: relative;
+      padding: 100px 0;
+      overflow: hidden;
+      background: linear-gradient(145deg, #190333, #240046 55%, #10002B);
+    }
+
+    .video-section.more-work {
+      background:
+        radial-gradient(ellipse at 10% 10%, rgba(123,44,191,.16), transparent 38%),
+        #10002B;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 30px;
+      margin-top: 45px;
+    }
+
+    .video-card {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid rgba(224,170,255,.2);
+      border-radius: 20px;
+      background: rgba(36,0,70,.55);
+      box-shadow: 0 18px 45px rgba(0,0,0,.2);
+      transition: transform .35s ease,
+                  border-color .35s ease,
+                  box-shadow .35s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(199,125,255,.6);
+      box-shadow: 0 22px 50px rgba(0,0,0,.32),
+                  0 0 25px rgba(157,78,221,.12);
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #080014;
+    }
+
+    .video-frame iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-info {
+      padding: 20px 23px 23px;
+    }
+
+    .video-category {
+      display: inline-block;
+      margin-bottom: 9px;
+      color: var(--purple-200);
+      font-size: .65rem;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .video-info h3 {
+      margin: 0;
+      color: #fff;
+      font-family: "Manrope", sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .video-fallback {
+      margin-top: 12px;
+      color: var(--text-muted);
+      font-size: .78rem;
+    }
+
+    .video-fallback a {
+      color: var(--purple-200);
+      text-decoration: underline;
+    }
+
+    /* Work Experience */
+
+    .experience-section {
+      padding: 100px 0;
+      background: linear-gradient(180deg, #190333, #10002B);
+    }
+
+    .experience-list {
+      position: relative;
+      display: grid;
+      gap: 22px;
+      margin-top: 45px;
+    }
+
+    .experience-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 35px;
+      padding: 34px;
+      border: 1px solid rgba(224,170,255,.2);
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(90,24,154,.22), rgba(36,0,70,.32));
+      transition: transform .3s ease, border-color .3s ease;
+    }
+
+    .experience-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(199,125,255,.55);
+    }
+
+    .experience-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .experience-date {
+      color: var(--purple-200);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      line-height: 1.7;
+    }
+
+    .experience-type {
+      display: inline-block;
+      width: fit-content;
+      padding: 7px 12px;
+      border: 1px solid rgba(199,125,255,.3);
+      border-radius: 999px;
+      color: var(--purple-200);
+      background: rgba(90,24,154,.2);
+      font-size: .65rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .experience-content h3 {
+      margin-bottom: 7px;
+      color: #fff;
+      font-family: "Manrope", sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+
+    .experience-content h4 {
+      margin-bottom: 17px;
+      color: var(--purple-200);
+      font-size: .88rem;
+      font-weight: 700;
+    }
+
+    .experience-content p {
+      margin-bottom: 13px;
+      color: var(--text-soft);
+      font-size: .9rem;
+      line-height: 1.85;
+    }
+
+    .experience-content ul {
+      display: grid;
+      gap: 9px;
+      padding-left: 19px;
+      color: var(--text-soft);
+      font-size: .88rem;
+      line-height: 1.8;
+    }
+
+    .experience-content li::marker {
+      color: var(--purple-300);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 820px) {
+      .activities-hero {
+        min-height: 520px;
+      }
+
+      .certificate-viewer {
+        height: 700px;
+      }
+
+      .experience-card {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .activities-hero {
+        min-height: 540px;
+        background-position: 60% center;
+      }
+
+      .activities-hero-content {
+        padding-top: 125px;
+      }
+
+      .activities-hero h1 {
+        font-size: clamp(2.8rem, 13vw, 4.2rem);
+      }
+
+      .activities-hero p:not(.eyebrow) {
+        font-size: .92rem;
+      }
+
+      .certificate-section,
+      .video-section,
+      .experience-section {
+        padding: 70px 0;
+      }
+
+      .certificate-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .certificate-heading .button {
+        width: 100%;
+      }
+
+      .certificate-viewer {
+        height: 570px;
+        border-radius: 12px;
+      }
+
+      .video-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        margin-top: 32px;
+      }
+
+      .video-info {
+        padding: 17px;
+      }
+
+      .experience-card {
+        padding: 25px 21px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container nav-container">
+
+      <a href="index.html" class="brand">
+        SOHAG<span>.</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="primary-navigation" id="primary-navigation">
+        <a href="index.html" class="nav-link">HOME</a>
+        <a href="about.html" class="nav-link">ABOUT ME</a>
+        <a href="portfolio.html" class="nav-link">PORTFOLIO</a>
+        <a href="activities.html" class="nav-link active">EXTRACURRICULAR ACTIVITIES</a>
+        <a href="contact.html" class="nav-link">CONTACT</a>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <!-- HERO -->
+  <section class="activities-hero">
+
+    <div class="container activities-hero-content reveal">
+
+      <div class="activities-breadcrumb">
+        <a href="index.html">HOME</a>
+        <span>/</span>
+        <span>EXTRACURRICULAR ACTIVITIES</span>
+      </div>
+
+      <p class="eyebrow">BEYOND THE CLASSROOM</p>
+
+      <h1>
+        My Activities <span>& Work.</span>
+      </h1>
+
+      <p>
+        A collection of my media productions, television reporting,
+        creative projects and professional experiences.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- ULAB TV CERTIFICATE -->
+  <section class="certificate-section">
+
+    <div class="container">
+
+      <div class="certificate-heading reveal">
+
+        <div>
+          <p class="eyebrow">RECOGNITION & CONTRIBUTION</p>
+          <h2>ULAB TV <span>Certificate.</span></h2>
+          <p>
+            A certificate recognizing my involvement and contribution
+            to ULAB TV.
+          </p>
+        </div>
+
+        <a
+          href="assets/pdf/ulab-tv-certificate.pdf"
+          class="button button-primary"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          OPEN CERTIFICATE <span>↗</span>
+        </a>
+
+      </div>
+
+      <div class="certificate-viewer reveal">
+
+        <iframe
+          src="assets/pdf/ulab-tv-certificate.pdf#toolbar=1&navpanes=0&view=FitH"
+          title="ULAB TV Certificate"
+          loading="lazy"
+        ></iframe>
+
+      </div>
+
+      <p class="certificate-fallback">
+        If the certificate does not appear above,
+        <a
+          href="assets/pdf/ulab-tv-certificate.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          click here to open it directly.
+        </a>
+      </p>
+
+    </div>
+
+  </section>
+
+
+ 
 <div class="video-grid">
 
   <!-- ULAB TV Video 1 -->
@@ -146,3 +661,316 @@
   </article>
 
 </div>
+
+
+
+  <!-- MORE OF MY WORK -->
+  <section class="video-section more-work">
+
+    <div class="container">
+
+      <div class="section-heading reveal">
+
+        <p class="eyebrow">SELECTED MEDIA PROJECTS</p>
+
+        <h2>More of My <span>Work.</span></h2>
+
+        <p>
+          More examples of my creative work, storytelling and
+          digital media productions.
+        </p>
+
+      </div>
+
+      <div class="video-grid">
+
+        <!-- More Work 1 -->
+        <article class="video-card reveal">
+
+          <div class="video-frame">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/qQJeSzsGdF0"
+              title="More of My Work Video 1"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="video-info">
+            <span class="video-category">Selected Work</span>
+            <h3>Creative Media Project 01</h3>
+            <p class="video-fallback">
+              <a href="https://www.youtube.com/watch?v=qQJeSzsGdF0" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+            </p>
+          </div>
+
+        </article>
+
+
+        <!-- More Work 2 -->
+        <article class="video-card reveal">
+
+          <div class="video-frame">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/syk0RQwea9I"
+              title="More of My Work Video 2"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="video-info">
+            <span class="video-category">Selected Work • Short</span>
+            <h3>Creative Media Project 02</h3>
+            <p class="video-fallback">
+              <a href="https://www.youtube.com/shorts/syk0RQwea9I" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+            </p>
+          </div>
+
+        </article>
+
+
+        <!-- More Work 3 -->
+        <article class="video-card reveal">
+
+          <div class="video-frame">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/UNoDTpp1sr4"
+              title="More of My Work Video 3"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="video-info">
+            <span class="video-category">Selected Work</span>
+            <h3>Creative Media Project 03</h3>
+            <p class="video-fallback">
+              <a href="https://www.youtube.com/watch?v=UNoDTpp1sr4" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+            </p>
+          </div>
+
+        </article>
+
+
+        <!-- More Work 4 -->
+        <article class="video-card reveal">
+
+          <div class="video-frame">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/ldrY5eensbM"
+              title="More of My Work Video 4"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="video-info">
+            <span class="video-category">Selected Work</span>
+            <h3>Creative Media Project 04</h3>
+            <p class="video-fallback">
+              <a href="https://youtu.be/ldrY5eensbM" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+            </p>
+          </div>
+
+        </article>
+
+
+        <!-- More Work 5 -->
+        <article class="video-card reveal">
+
+          <div class="video-frame">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/5F93IWY6M6Q"
+              title="More of My Work Video 5"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="video-info">
+            <span class="video-category">Selected Work • Short</span>
+            <h3>Creative Media Project 05</h3>
+            <p class="video-fallback">
+              <a href="https://www.youtube.com/shorts/5F93IWY6M6Q" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+            </p>
+          </div>
+
+        </article>
+
+
+        <!-- More Work 6 -->
+        <article class="video-card reveal">
+
+          <div class="video-frame">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/P6IHCap5epM"
+              title="More of My Work Video 6"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="video-info">
+            <span class="video-category">Selected Work</span>
+            <h3>Creative Media Project 06</h3>
+            <p class="video-fallback">
+              <a href="https://youtu.be/P6IHCap5epM" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+            </p>
+          </div>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- WORK EXPERIENCE -->
+  <section class="experience-section">
+
+    <div class="container">
+
+      <div class="section-heading reveal">
+
+        <p class="eyebrow">PROFESSIONAL JOURNEY</p>
+
+        <h2>Work <span>Experience.</span></h2>
+
+        <p>
+          My professional experience across television journalism,
+          university media and community storytelling.
+        </p>
+
+      </div>
+
+
+      <div class="experience-list">
+
+        <!-- Jamuna Television -->
+        <article class="experience-card reveal">
+
+          <div class="experience-meta">
+            <span class="experience-date">
+              AUGUST 2026 – NOVEMBER 2026
+            </span>
+            <span class="experience-type">Internship</span>
+          </div>
+
+          <div class="experience-content">
+
+            <h3>Jamuna Television</h3>
+
+            <h4>Intern</h4>
+
+            <ul>
+              <li>Reporting and news gathering.</li>
+              <li>Script writing and package making.</li>
+              <li>Experience with newsroom work and television news production.</li>
+            </ul>
+
+          </div>
+
+        </article>
+
+
+        <!-- ULAB TV -->
+        <article class="experience-card reveal">
+
+          <div class="experience-meta">
+            <span class="experience-date">
+              2022 – 2026
+            </span>
+            <span class="experience-type">Media Experience</span>
+          </div>
+
+          <div class="experience-content">
+
+            <h3>ULAB TV</h3>
+
+            <h4>Reporter</h4>
+
+            <ul>
+              <li>Reporting and news coverage.</li>
+              <li>Script writing and voiceover.</li>
+              <li>Involvement in team member recruitment and training processes.</li>
+            </ul>
+
+          </div>
+
+        </article>
+
+
+        <!-- British Council -->
+        <article class="experience-card reveal">
+
+          <div class="experience-meta">
+            <span class="experience-date">
+              JANUARY 2026 – APRIL 2026
+            </span>
+            <span class="experience-type">Project Experience</span>
+          </div>
+
+          <div class="experience-content">
+
+            <h3>British Council</h3>
+
+            <h4>Community Action Project • Content Creator</h4>
+
+            <ul>
+              <li>Delivering accurate and timely reporting of regional news and events.</li>
+              <li>Building strong connections with local stakeholders for in-depth coverage.</li>
+            </ul>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <div class="container footer-inner">
+
+      <a href="index.html" class="brand">
+        SOHAG<span>.</span>
+      </a>
+
+      <p>
+        © <span id="current-year"></span>
+        MD. Shamim Hossain (Sohag). All Rights Reserved.
+      </p>
+
+      <a href="#" class="back-to-top">
+        BACK TO TOP ↑
+      </a>
+
+    </div>
+
+  </footer>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
