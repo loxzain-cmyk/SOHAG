@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,83 +14,267 @@
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 
-  <!-- Premium home-page enhancements. These styles intentionally live in index.html
-       so you can paste this file without creating another CSS folder. -->
   <style>
-    .campus-banner {
+    /* =====================================
+       PREMIUM PROJECT SECTION BACKGROUND
+    ===================================== */
+
+    .projects-section {
       position: relative;
-      min-height: clamp(240px, 34vw, 470px);
-      overflow: hidden;
-      background: #10152d;
       isolation: isolate;
+      overflow: hidden;
+      background:
+        linear-gradient(
+          110deg,
+          rgba(16, 0, 43, .94),
+          rgba(36, 0, 70, .86),
+          rgba(16, 0, 43, .94)
+        ),
+        url("assets/images/ulab.jpg") center center / cover no-repeat;
+      background-attachment: fixed;
     }
-    .campus-banner img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-      filter: saturate(1.12) contrast(1.06);
+
+    .project-content {
+      position: relative;
+      z-index: 1;
+      background: transparent;
     }
-    .campus-banner::after {
+
+    .project-content .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .projects-section::before {
       content: "";
       position: absolute;
       inset: 0;
-      z-index: 1;
-      background: linear-gradient(90deg, rgba(12, 0, 34, .78), rgba(20, 5, 55, .22), rgba(12, 0, 34, .48));
+      z-index: 0;
       pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(157, 78, 221, .19), transparent 35%),
+        radial-gradient(circle at 85% 75%, rgba(199, 125, 255, .14), transparent 35%);
     }
+
+    /* =====================================
+       PROJECT HEADING
+    ===================================== */
+
+    .projects-section .section-heading {
+      max-width: 900px;
+      margin-bottom: 65px;
+    }
+
+    .projects-section .section-heading h2 {
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      line-height: 1.12;
+      margin-bottom: 22px;
+    }
+
+    .projects-section .section-heading > p:last-child {
+      max-width: 780px;
+      font-size: 1.08rem;
+      line-height: 1.95;
+      color: rgba(255,255,255,.83);
+    }
+
+    /* =====================================
+       PROJECT ROWS
+    ===================================== */
+
+    .project-list {
+      display: grid;
+      gap: 55px;
+    }
+
+    .project-row {
+      display: grid;
+      grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(35px, 6vw, 85px);
+      padding: 35px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.075);
+      border: 1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 20px 55px rgba(0,0,0,.19);
+      transition: border-color .4s ease, background .4s ease, box-shadow .4s ease;
+    }
+
+    .project-row:hover {
+      background: rgba(255,255,255,.105);
+      border-color: rgba(199,125,255,.55);
+      box-shadow: 0 25px 65px rgba(0,0,0,.28);
+    }
+
+    .project-row.reverse {
+      grid-template-columns: minmax(0, 1fr) minmax(220px, 300px);
+    }
+
+    .project-description {
+      padding: 12px 0;
+    }
+
+    .project-description .project-kicker {
+      display: inline-block;
+      margin-bottom: 13px;
+      color: #D6AAFF;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+    }
+
+    .project-description h3 {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.65rem);
+      line-height: 1.25;
+      margin: 0 0 18px;
+      color: #fff;
+    }
+
+    .project-description p {
+      max-width: 65ch;
+      color: rgba(255,255,255,.84);
+      font-size: 1.04rem;
+      line-height: 1.95;
+      margin-bottom: 22px;
+    }
+
+    .project-description .small-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #E0AAFF;
+      font-size: .85rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-decoration: none;
+      transition: gap .3s ease, color .3s ease;
+    }
+
+    .project-description .small-link:hover {
+      gap: 16px;
+      color: #fff;
+    }
+
+    /* =====================================
+       PREMIUM PDF CARDS
+    ===================================== */
+
     .project-file {
       position: relative;
       isolation: isolate;
       overflow: hidden;
+      min-height: 330px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,.28);
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255,255,255,.24), transparent 40%),
+        linear-gradient(145deg, #9D4EDD, #5A189A 55%, #240046);
+      box-shadow:
+        0 20px 45px rgba(9,0,35,.35),
+        inset 0 1px 0 rgba(255,255,255,.28);
       transform-style: preserve-3d;
-      border: 1px solid rgba(255,255,255,.22);
-      box-shadow: 0 18px 42px rgba(9, 0, 35, .24), inset 0 1px 0 rgba(255,255,255,.24);
-      transition: transform .55s cubic-bezier(.2,.8,.2,1), box-shadow .55s, border-color .4s, filter .4s;
+      transition:
+        transform .55s cubic-bezier(.2,.8,.2,1),
+        box-shadow .55s,
+        border-color .4s;
       animation: pdfFloat 5s ease-in-out infinite;
       will-change: transform;
     }
-    .project-row:nth-child(even) .project-file { animation-delay: -1.7s; }
-    .project-row:nth-child(3n) .project-file { animation-delay: -3.1s; }
+
+    .project-row:nth-child(even) .project-file {
+      animation-delay: -1.7s;
+    }
+
+    .project-row:nth-child(3n) .project-file {
+      animation-delay: -3.1s;
+    }
+
     .project-file::before {
       content: "";
       position: absolute;
-      inset: -60% auto -60% -45%;
-      width: 42%;
+      top: -60%;
+      bottom: -60%;
+      left: -55%;
+      width: 45%;
       transform: rotate(24deg);
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,.3), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
       transition: left .7s ease;
-      z-index: -1;
-    }
-    .project-file::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: radial-gradient(circle at 20% 10%, rgba(255,255,255,.24), transparent 42%);
-      opacity: .8;
-      z-index: -1;
+      z-index: 1;
       pointer-events: none;
     }
+
     .project-file:hover {
       transform: perspective(900px) rotateX(5deg) rotateY(-7deg) translateY(-12px) scale(1.035);
-      box-shadow: 0 30px 65px rgba(15, 0, 55, .42), 0 0 28px rgba(176, 120, 255, .38);
-      border-color: rgba(255,255,255,.7);
-      filter: saturate(1.2);
+      box-shadow:
+        0 32px 70px rgba(15,0,55,.48),
+        0 0 32px rgba(176,120,255,.4);
+      border-color: rgba(255,255,255,.75);
     }
-    .project-file:hover::before { left: 125%; }
+
+    .project-file:hover::before {
+      left: 130%;
+    }
+
+    .project-file .file-number {
+      font-size: clamp(3.5rem, 7vw, 5.5rem);
+      font-weight: 800;
+      color: rgba(255,255,255,.9);
+    }
+
+    .project-file .file-type {
+      font-size: 1rem;
+      letter-spacing: .2em;
+      font-weight: 800;
+    }
+
+    .project-file .file-open {
+      font-size: 1.6rem;
+    }
+
     @keyframes pdfFloat {
       0%, 100% { translate: 0 0; }
-      50% { translate: 0 -7px; }
+      50% { translate: 0 -8px; }
     }
-    .project-description p { line-height: 1.85; max-width: 62ch; }
-    .section-heading > p:last-child { max-width: 760px; line-height: 1.85; }
-    .hero-intro, .about-copy > p { line-height: 1.9; }
-    .hero-actions { flex-wrap: wrap; }
-    .video-grid { align-items: stretch; }
+
+    /* =====================================
+       GENERAL TEXT IMPROVEMENTS
+    ===================================== */
+
+    .hero-intro,
+    .about-copy > p {
+      line-height: 1.95;
+    }
+
+    .hero-actions {
+      flex-wrap: wrap;
+    }
+
+    .section-heading > p:last-child {
+      max-width: 760px;
+      line-height: 1.9;
+    }
+
+    .cv-quick-action {
+      margin-top: 22px;
+    }
+
+    .cv-quick-action .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    /* =====================================
+       VIDEO CARDS
+    ===================================== */
+
+    .video-grid {
+      align-items: stretch;
+    }
+
     .video-card {
       display: block;
       overflow: hidden;
@@ -99,11 +284,13 @@
       box-shadow: 0 16px 40px rgba(0,0,0,.18);
       transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
     }
+
     .video-card:hover {
       transform: translateY(-8px);
       box-shadow: 0 24px 55px rgba(0,0,0,.3), 0 0 24px rgba(153,102,255,.2);
       border-color: rgba(194,157,255,.55);
     }
+
     .video-thumb {
       display: block;
       position: relative;
@@ -112,6 +299,7 @@
       overflow: hidden;
       background: #160b32;
     }
+
     .video-thumb img {
       display: block;
       width: 100%;
@@ -119,13 +307,21 @@
       object-fit: cover;
       transition: transform .55s ease, filter .4s ease;
     }
-    .video-card:hover .video-thumb img { transform: scale(1.07); filter: brightness(.78); }
+
+    .video-card:hover .video-thumb img {
+      transform: scale(1.07);
+      filter: brightness(.78);
+    }
+
     .video-thumb .play-button {
       position: absolute;
-      left: 50%; top: 50%;
+      left: 50%;
+      top: 50%;
       transform: translate(-50%, -50%);
-      width: 64px; height: 64px;
-      display: grid; place-items: center;
+      width: 64px;
+      height: 64px;
+      display: grid;
+      place-items: center;
       border-radius: 50%;
       color: #fff;
       background: linear-gradient(135deg, #a855f7, #5b21b6);
@@ -135,10 +331,15 @@
       padding-left: 4px;
       transition: transform .3s ease;
     }
-    .video-card:hover .play-button { transform: translate(-50%, -50%) scale(1.12); }
+
+    .video-card:hover .play-button {
+      transform: translate(-50%, -50%) scale(1.12);
+    }
+
     .video-label {
       position: absolute;
-      left: 14px; bottom: 14px;
+      left: 14px;
+      bottom: 14px;
       padding: 7px 11px;
       border-radius: 999px;
       color: #fff;
@@ -148,14 +349,80 @@
       letter-spacing: .13em;
       font-weight: 800;
     }
-    .video-meta { display: grid; gap: 6px; padding: 17px 18px 19px; }
-    .video-meta strong { line-height: 1.55; }
-    .video-meta small { opacity: .72; }
-    .cv-quick-action { margin-top: 18px; }
-    .cv-quick-action .button { display: inline-flex; align-items: center; gap: 9px; }
+
+    .video-meta {
+      display: grid;
+      gap: 7px;
+      padding: 18px 19px 20px;
+    }
+
+    .video-meta strong {
+      line-height: 1.6;
+    }
+
+    .video-meta small {
+      opacity: .72;
+    }
+
+    /* =====================================
+       RESPONSIVE DESIGN
+    ===================================== */
+
+    @media (max-width: 760px) {
+      .projects-section {
+        background-attachment: scroll;
+      }
+
+      .projects-section .section-heading {
+        margin-bottom: 40px;
+      }
+
+      .project-list {
+        gap: 25px;
+      }
+
+      .project-row,
+      .project-row.reverse {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 22px;
+      }
+
+      .project-row.reverse .project-description {
+        order: 2;
+      }
+
+      .project-row.reverse .project-file {
+        order: 1;
+      }
+
+      .project-file {
+        min-height: 230px;
+        max-width: 100%;
+        width: 100%;
+      }
+
+      .project-description h3 {
+        font-size: 1.8rem;
+      }
+
+      .project-description p {
+        font-size: .96rem;
+        line-height: 1.85;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .project-file { animation: none; transition: none; }
-      .project-file:hover, .video-card:hover { transform: none; }
+      .project-file,
+      .video-card {
+        animation: none;
+        transition: none;
+      }
+
+      .project-file:hover,
+      .video-card:hover {
+        transform: none;
+      }
     }
   </style>
 </head>
@@ -166,10 +433,12 @@
   <header class="site-header" id="top">
     <div class="container nav-container">
       <a class="brand" href="index.html" aria-label="Sohag home">SOHAG<span>.</span></a>
+
       <button class="menu-toggle" type="button" aria-label="Open navigation menu"
               aria-expanded="false" aria-controls="primary-navigation">
         <span></span><span></span><span></span>
       </button>
+
       <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
         <a class="nav-link active" href="index.html">HOME</a>
         <a class="nav-link" href="about.html">ABOUT ME</a>
@@ -181,29 +450,44 @@
   </header>
 
   <main id="main">
+
+    <!-- HERO SECTION -->
     <section class="hero" aria-label="Introduction">
       <div class="hero-overlay"></div>
+
       <div class="container hero-content">
         <p class="eyebrow">JOURNALISM · RESEARCH · STORYTELLING</p>
+
         <h1>MD. SHAMIM<br><span>HOSSAIN (SOHAG)</span></h1>
-        <p class="hero-role">Journalist <i aria-hidden="true">|</i> Research Assistant <i aria-hidden="true">|</i> Media Professional</p>
+
+        <p class="hero-role">
+          Journalist <i aria-hidden="true">|</i>
+          Research Assistant <i aria-hidden="true">|</i>
+          Media Professional
+        </p>
+
         <p class="hero-intro">
           I turn information, observation and lived experiences into stories that inform,
           connect and create impact. My interests span newsroom reporting, digital storytelling,
           media production and academic research.
         </p>
+
         <div class="hero-actions">
           <a class="button button-primary" href="portfolio.html">EXPLORE MY WORK <span aria-hidden="true">↗</span></a>
           <a class="button button-outline" href="about.html">ABOUT ME</a>
           <a class="button button-outline" href="assets/pdf/CV.pdf" target="_blank" rel="noopener">DOWNLOAD CV ↓</a>
         </div>
+
         <a class="scroll-cue" href="#about-preview"><span></span> SCROLL TO EXPLORE</a>
       </div>
+
       <div class="hero-index" aria-hidden="true">01 / 05</div>
     </section>
 
+    <!-- ABOUT PREVIEW -->
     <section class="section about-preview" id="about-preview">
       <div class="container about-grid">
+
         <div class="portrait-wrap reveal">
           <div class="portrait-frame">
             <img src="assets/images/profile-photo.jpg" alt="Portrait of MD. Shamim Hossain (Sohag)" loading="lazy">
@@ -214,40 +498,46 @@
         <div class="about-copy reveal">
           <p class="eyebrow">A LITTLE ABOUT ME</p>
           <h2>Curious mind.<br><span>Meaningful stories.</span></h2>
+
           <p>
             I am MD. Shamim Hossain (Sohag), a Media Studies and Journalism graduate
             from the University of Liberal Arts Bangladesh (ULAB). I am interested in
             journalism that is accurate, thoughtful and relevant to the communities it serves.
           </p>
+
           <p>
             My newsroom and media experience includes work with Jamuna Television, ULAB TV
             and the British Council's Community Action Project. These experiences have helped
             me develop an understanding of reporting, production, teamwork and public communication.
           </p>
+
           <p>
             Alongside media work, I am working as a Research Assistant on a PhD project at
             the Faculty of Information Technology, Monash University, Australia. This role
             connects my interest in evidence-based inquiry with communication and research.
           </p>
+
           <div class="quick-facts">
             <div><strong>ULAB</strong><span>Media Studies & Journalism</span></div>
             <div><strong>MONASH</strong><span>Research Project · Australia</span></div>
           </div>
+
           <div class="cv-quick-action">
-            <a class="button button-primary" href="assets/pdf/CV.pdf" target="_blank" rel="noopener">DOWNLOAD MY CV <span aria-hidden="true">↓</span></a>
+            <a class="button button-primary" href="assets/pdf/CV.pdf" target="_blank" rel="noopener">
+              DOWNLOAD MY CV <span aria-hidden="true">↓</span>
+            </a>
           </div>
+
           <a class="text-link" href="about.html">MORE ABOUT ME <span aria-hidden="true">⟶</span></a>
         </div>
       </div>
     </section>
 
+    <!-- PROJECT SECTION: ULAB IMAGE IS NOW THE FULL BACKGROUND -->
     <section class="projects-section" id="featured-projects">
-      <div class="campus-banner" role="img" aria-label="University of Liberal Arts Bangladesh campus">
-        <img src="assets/images/ulab.jpg" alt="University of Liberal Arts Bangladesh campus" loading="lazy">
-      </div>
-
       <div class="section project-content">
         <div class="container">
+
           <div class="section-heading reveal">
             <p class="eyebrow">SELECTED ACADEMIC WORK</p>
             <h2>Ideas into <span>practice.</span></h2>
@@ -260,14 +550,22 @@
           </div>
 
           <div class="project-list">
+
             <article class="project-row reveal">
               <a class="project-file" href="assets/pdf/project-01.pdf" target="_blank" rel="noopener" aria-label="Open Research Proposal PDF">
-                <span class="file-number">01</span><span class="file-type">PDF</span><span class="file-open">↗</span>
+                <span class="file-number">01</span>
+                <span class="file-type">PDF</span>
+                <span class="file-open">↗</span>
               </a>
+
               <div class="project-description">
                 <span class="project-kicker">ACADEMIC PROJECT 01</span>
                 <h3>Research Proposal</h3>
-                <p>A structured research plan that develops a focused topic, defines key questions and outlines an approach to investigation. The project demonstrates the foundation of academic inquiry and evidence-led thinking.</p>
+                <p>
+                  A structured research plan that develops a focused topic, defines key questions
+                  and outlines an approach to investigation. The project demonstrates the
+                  foundation of academic inquiry and evidence-led thinking.
+                </p>
                 <a href="assets/pdf/project-01.pdf" target="_blank" rel="noopener" class="small-link">VIEW PROJECT ↗</a>
               </div>
             </article>
@@ -276,22 +574,35 @@
               <div class="project-description">
                 <span class="project-kicker">ACADEMIC PROJECT 02</span>
                 <h3>Blog Writing</h3>
-                <p>A digital-first writing exercise focused on clear language, reader engagement and communicating ideas in an accessible format for online audiences.</p>
+                <p>
+                  A digital-first writing exercise focused on clear language, reader engagement
+                  and communicating ideas in an accessible format for online audiences.
+                </p>
                 <a href="assets/pdf/project-02.pdf" target="_blank" rel="noopener" class="small-link">VIEW PROJECT ↗</a>
               </div>
+
               <a class="project-file" href="assets/pdf/project-02.pdf" target="_blank" rel="noopener" aria-label="Open Blog Writing PDF">
-                <span class="file-number">02</span><span class="file-type">PDF</span><span class="file-open">↗</span>
+                <span class="file-number">02</span>
+                <span class="file-type">PDF</span>
+                <span class="file-open">↗</span>
               </a>
             </article>
 
             <article class="project-row reveal">
               <a class="project-file" href="assets/pdf/project-03.pdf" target="_blank" rel="noopener" aria-label="Open Mask Making PDF">
-                <span class="file-number">03</span><span class="file-type">PDF</span><span class="file-open">↗</span>
+                <span class="file-number">03</span>
+                <span class="file-type">PDF</span>
+                <span class="file-open">↗</span>
               </a>
+
               <div class="project-description">
                 <span class="project-kicker">ACADEMIC PROJECT 03</span>
                 <h3>Mask Making</h3>
-                <p>A hands-on creative project exploring visual identity, materials and design choices. It brings practical experimentation into the wider process of visual communication.</p>
+                <p>
+                  A hands-on creative project exploring visual identity, materials and design
+                  choices. It brings practical experimentation into the wider process of
+                  visual communication.
+                </p>
                 <a href="assets/pdf/project-03.pdf" target="_blank" rel="noopener" class="small-link">VIEW PROJECT ↗</a>
               </div>
             </article>
@@ -300,22 +611,35 @@
               <div class="project-description">
                 <span class="project-kicker">ACADEMIC PROJECT 04</span>
                 <h3>Podcast</h3>
-                <p>An audio storytelling project involving topic development, content planning and presentation. It explores how voice and sound can deliver information and hold an audience's attention.</p>
+                <p>
+                  An audio storytelling project involving topic development, content planning
+                  and presentation. It explores how voice and sound can deliver information
+                  and hold an audience's attention.
+                </p>
                 <a href="assets/pdf/project-04.pdf" target="_blank" rel="noopener" class="small-link">VIEW PROJECT ↗</a>
               </div>
+
               <a class="project-file" href="assets/pdf/project-04.pdf" target="_blank" rel="noopener" aria-label="Open Podcast PDF">
-                <span class="file-number">04</span><span class="file-type">PDF</span><span class="file-open">↗</span>
+                <span class="file-number">04</span>
+                <span class="file-type">PDF</span>
+                <span class="file-open">↗</span>
               </a>
             </article>
 
             <article class="project-row reveal">
               <a class="project-file" href="assets/pdf/project-05.pdf" target="_blank" rel="noopener" aria-label="Open Bangla Feature Story PDF">
-                <span class="file-number">05</span><span class="file-type">PDF</span><span class="file-open">↗</span>
+                <span class="file-number">05</span>
+                <span class="file-type">PDF</span>
+                <span class="file-open">↗</span>
               </a>
+
               <div class="project-description">
                 <span class="project-kicker">ACADEMIC PROJECT 05</span>
                 <h3>Bangla Feature Story</h3>
-                <p>A narrative-driven feature project that combines reporting, descriptive writing and context to present a subject in an engaging Bangla-language story.</p>
+                <p>
+                  A narrative-driven feature project that combines reporting, descriptive
+                  writing and context to present a subject in an engaging Bangla-language story.
+                </p>
                 <a href="assets/pdf/project-05.pdf" target="_blank" rel="noopener" class="small-link">VIEW PROJECT ↗</a>
               </div>
             </article>
@@ -324,24 +648,35 @@
               <div class="project-description">
                 <span class="project-kicker">ACADEMIC PROJECT 06</span>
                 <h3>Trashion Show</h3>
-                <p>A creative presentation built around reuse and resourcefulness, using discarded materials as a starting point for design, performance and visual expression.</p>
+                <p>
+                  A creative presentation built around reuse and resourcefulness, using
+                  discarded materials as a starting point for design, performance and
+                  visual expression.
+                </p>
                 <a href="assets/pdf/project-06.pdf" target="_blank" rel="noopener" class="small-link">VIEW PROJECT ↗</a>
               </div>
+
               <a class="project-file" href="assets/pdf/project-06.pdf" target="_blank" rel="noopener" aria-label="Open Trashion Show PDF">
-                <span class="file-number">06</span><span class="file-type">PDF</span><span class="file-open">↗</span>
+                <span class="file-number">06</span>
+                <span class="file-type">PDF</span>
+                <span class="file-open">↗</span>
               </a>
             </article>
+
           </div>
 
           <div class="center-action reveal">
             <a class="button button-primary" href="portfolio.html">VIEW ALL PROJECTS <span aria-hidden="true">↗</span></a>
           </div>
+
         </div>
       </div>
     </section>
 
+    <!-- VIDEO SECTION -->
     <section class="section video-section" id="my-work">
       <div class="container">
+
         <div class="section-heading reveal">
           <p class="eyebrow">REPORTING · PRODUCTION · STORYTELLING</p>
           <h2>My work in <span>motion.</span></h2>
@@ -352,47 +687,70 @@
         </div>
 
         <div class="video-grid">
+
           <a class="video-card reveal" href="https://youtu.be/3Pgd1hzx7" target="_blank" rel="noopener" aria-label="Watch Journalism Is Not Crime">
             <span class="video-thumb">
               <img src="https://img.youtube.com/vi/3Pgd1hzx7/hqdefault.jpg" alt="Journalism Is Not Crime video thumbnail" loading="lazy">
-              <span class="play-button">▶</span><span class="video-label">DOCUMENTARY</span>
+              <span class="play-button">▶</span>
+              <span class="video-label">DOCUMENTARY</span>
             </span>
-            <span class="video-meta"><strong>Journalism Is Not Crime</strong><small>Assistant Reporter</small></span>
+            <span class="video-meta">
+              <strong>Journalism Is Not Crime</strong>
+              <small>Assistant Reporter</small>
+            </span>
           </a>
 
           <a class="video-card reveal" href="https://youtu.be/Z9-VnLmsBWo" target="_blank" rel="noopener" aria-label="Watch Eid feature story">
             <span class="video-thumb">
               <img src="https://img.youtube.com/vi/Z9-VnLmsBWo/hqdefault.jpg" alt="Eid feature story video thumbnail" loading="lazy">
-              <span class="play-button">▶</span><span class="video-label">FEATURE STORY</span>
+              <span class="play-button">▶</span>
+              <span class="video-label">FEATURE STORY</span>
             </span>
-            <span class="video-meta"><strong>ঈদে সাংবাদিকদের বাড়ি ফেরাই যেন এক অধরা স্বপ্ন</strong><small>Producer</small></span>
+            <span class="video-meta">
+              <strong>ঈদে সাংবাদিকদের বাড়ি ফেরাই যেন এক অধরা স্বপ্ন</strong>
+              <small>Producer</small>
+            </span>
           </a>
 
           <a class="video-card reveal" href="https://youtu.be/flyo0jA1x_c" target="_blank" rel="noopener" aria-label="Watch ULAB seventh convocation report">
             <span class="video-thumb">
               <img src="https://img.youtube.com/vi/flyo0jA1x_c/hqdefault.jpg" alt="ULAB seventh convocation video thumbnail" loading="lazy">
-              <span class="play-button">▶</span><span class="video-label">NEWS REPORT</span>
+              <span class="play-button">▶</span>
+              <span class="video-label">NEWS REPORT</span>
             </span>
-            <span class="video-meta"><strong>ইউল্যাবের ৭ম সমাবর্তন</strong><small>Reporter</small></span>
+            <span class="video-meta">
+              <strong>ইউল্যাবের ৭ম সমাবর্তন</strong>
+              <small>Reporter</small>
+            </span>
           </a>
 
           <a class="video-card reveal" href="https://youtu.be/qQJeSzsGdF0" target="_blank" rel="noopener" aria-label="Watch Spain versus France discussion">
             <span class="video-thumb">
               <img src="https://img.youtube.com/vi/qQJeSzsGdF0/hqdefault.jpg" alt="Spain versus France discussion video thumbnail" loading="lazy">
-              <span class="play-button">▶</span><span class="video-label">TALK SHOW</span>
+              <span class="play-button">▶</span>
+              <span class="video-label">TALK SHOW</span>
             </span>
-            <span class="video-meta"><strong>স্পেন বনাম ফ্রান্স ম্যাচ ঘিরে আলোচনা</strong><small>Talkshow Guest</small></span>
+            <span class="video-meta">
+              <strong>স্পেন বনাম ফ্রান্স ম্যাচ ঘিরে আলোচনা</strong>
+              <small>Talkshow Guest</small>
+            </span>
           </a>
+
         </div>
 
         <div class="center-action reveal">
-          <a class="button button-outline" href="activities.html">EXPLORE EXTRACURRICULAR ACTIVITIES <span aria-hidden="true">↗</span></a>
+          <a class="button button-outline" href="activities.html">
+            EXPLORE EXTRACURRICULAR ACTIVITIES <span aria-hidden="true">↗</span>
+          </a>
         </div>
+
       </div>
     </section>
 
+    <!-- CONTACT PREVIEW -->
     <section class="contact-preview" id="contact-preview">
       <div class="container contact-inner reveal">
+
         <div>
           <p class="eyebrow">LET'S CONNECT</p>
           <h2>Have a story<br><span>worth sharing?</span></h2>
@@ -402,23 +760,44 @@
             feel free to reach out.
           </p>
         </div>
+
         <div class="contact-details">
-          <a href="mailto:shamimhossain9469@gmail.com"><span>EMAIL</span>shamimhossain9469@gmail.com ↗</a>
-          <a href="tel:+8801860039469"><span>PHONE</span>+880 1860-039469 ↗</a>
-          <a href="https://coastalconnectbd.com/" target="_blank" rel="noopener"><span>RESEARCH PROJECT</span>Coastal Connect ↗</a>
-          <a class="button button-primary" href="contact.html">MORE CONTACT DETAILS <span aria-hidden="true">↗</span></a>
-          <a class="button button-outline" href="assets/pdf/CV.pdf" target="_blank" rel="noopener">VIEW / DOWNLOAD CV ↓</a>
+          <a href="mailto:shamimhossain9469@gmail.com">
+            <span>EMAIL</span>shamimhossain9469@gmail.com ↗
+          </a>
+
+          <a href="tel:+8801860039469">
+            <span>PHONE</span>+880 1860-039469 ↗
+          </a>
+
+          <a href="https://coastalconnectbd.com/" target="_blank" rel="noopener">
+            <span>RESEARCH PROJECT</span>Coastal Connect ↗
+          </a>
+
+          <a class="button button-primary" href="contact.html">
+            MORE CONTACT DETAILS <span aria-hidden="true">↗</span>
+          </a>
+
+          <a class="button button-outline" href="assets/pdf/CV.pdf" target="_blank" rel="noopener">
+            VIEW / DOWNLOAD CV ↓
+          </a>
         </div>
+
       </div>
     </section>
+
   </main>
 
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <a class="brand" href="index.html">SOHAG<span>.</span></a>
+
       <p>© <span id="current-year">2026</span> MD. Shamim Hossain (Sohag). All rights reserved.</p>
+
       <a href="#top" class="back-to-top">BACK TO TOP ↑</a>
     </div>
   </footer>
+
 </body>
 </html>
