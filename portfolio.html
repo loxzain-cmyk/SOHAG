@@ -1,11 +1,10 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore the academic portfolio of MD. Shamim Hossain (Sohag), featuring 14 projects in journalism, media production, research and creative communication.">
+  <meta name="description" content="Explore the academic portfolio of MD. Shamim Hossain (Sohag).">
   <meta name="theme-color" content="#10002B">
 
   <title>Portfolio | SOHAG</title>
@@ -17,9 +16,9 @@
   <link rel="stylesheet" href="style.css">
 
   <style>
-    /* =====================================
-       PORTFOLIO PAGE
-    ===================================== */
+    /* ===================================
+       PORTFOLIO HERO
+    =================================== */
 
     .portfolio-hero {
       min-height: 480px;
@@ -39,7 +38,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at center, transparent 0%, rgba(16,0,43,.35) 100%);
+      background: radial-gradient(circle, transparent, rgba(16,0,43,.4));
     }
 
     .portfolio-hero-content {
@@ -58,7 +57,7 @@
     }
 
     .portfolio-hero h1 {
-      color: #fff;
+      color: white;
       font-family: "Manrope", sans-serif;
       font-size: clamp(42px, 7vw, 76px);
       line-height: 1.1;
@@ -111,13 +110,15 @@
       color: rgba(255,255,255,.75);
     }
 
-    /* INTRO */
+    /* ===================================
+       INTRO
+    =================================== */
 
     .portfolio-intro {
       max-width: 850px;
       margin: 0 auto;
       text-align: center;
-      padding: 85px 24px 35px;
+      padding: 85px 24px 45px;
     }
 
     .portfolio-intro .eyebrow {
@@ -142,123 +143,103 @@
       line-height: 1.9;
     }
 
-    /* PROJECT GRID */
+    /* ===================================
+       PROJECT ROWS
+    =================================== */
 
     .portfolio-projects {
-      padding: 35px 24px 100px;
+      padding: 25px 24px 100px;
     }
 
     .portfolio-container {
-      width: min(1160px, 100%);
+      width: min(1120px, 100%);
       margin: 0 auto;
     }
 
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 25px;
-    }
-
-    .project-card {
-      position: relative;
+    .project-list {
       display: flex;
       flex-direction: column;
-      min-height: 270px;
-      padding: 30px;
-      border-radius: 20px;
-      border: 1px solid rgba(157,78,191,.15);
-      background: linear-gradient(145deg, #fff, #faf5ff);
-      box-shadow: 0 12px 35px rgba(36,0,70,.07);
-      overflow: hidden;
-      transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+      gap: 28px;
     }
 
-    .project-card::before {
-      content: "";
-      position: absolute;
-      width: 150px;
-      height: 150px;
-      right: -65px;
-      top: -65px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(199,125,255,.23), transparent 70%);
-      transition: transform .4s ease;
-    }
-
-    .project-card:hover {
-      transform: translateY(-7px);
-      border-color: rgba(157,78,191,.4);
-      box-shadow: 0 20px 45px rgba(36,0,70,.13);
-    }
-
-    .project-card:hover::before {
-      transform: scale(1.6);
-    }
-
-    .project-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 23px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .project-number {
-      width: 48px;
-      height: 48px;
+    .project-row {
       display: grid;
-      place-items: center;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #5A189A, #9D4EDD);
-      color: white;
-      font-family: "Manrope", sans-serif;
-      font-size: 15px;
-      font-weight: 800;
-      box-shadow: 0 7px 18px rgba(90,24,154,.2);
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 55px;
+      min-height: 340px;
+      padding: 30px 38px;
+      border: 1px solid rgba(157,78,191,.15);
+      border-radius: 24px;
+      background: linear-gradient(120deg, #fff, #faf5ff);
+      box-shadow: 0 12px 35px rgba(36,0,70,.06);
+      overflow: hidden;
+      transition: transform .35s ease, box-shadow .35s ease;
     }
 
-    .project-type {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      color: #8A45B5;
-      background: rgba(157,78,237,.09);
-      padding: 8px 12px;
-      border-radius: 30px;
-      text-transform: uppercase;
+    .project-row:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 45px rgba(36,0,70,.12);
     }
 
-    .project-card h3 {
+    /* Even rows: PDF left, text right */
+
+    .project-row:nth-child(even) .project-content {
+      order: 2;
+    }
+
+    .project-row:nth-child(even) .pdf-visual {
+      order: 1;
+    }
+
+    /* Project text */
+
+    .project-content {
       position: relative;
-      z-index: 1;
+      z-index: 2;
+    }
+
+    .project-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #8A45B5;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 17px;
+    }
+
+    .project-label::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: #9D4EDD;
+    }
+
+    .project-content h3 {
       color: #240046;
       font-family: "Manrope", sans-serif;
-      font-size: 21px;
-      line-height: 1.4;
+      font-size: clamp(25px, 3vw, 36px);
+      line-height: 1.25;
       font-weight: 800;
-      margin: 0 0 12px;
+      margin: 0 0 17px;
     }
 
-    .project-card p {
-      position: relative;
-      z-index: 1;
+    .project-content p {
       color: #6C6578;
       font-size: 14px;
-      line-height: 1.85;
+      line-height: 1.95;
       margin: 0 0 25px;
-      flex: 1;
+      max-width: 460px;
     }
 
     .project-actions {
-      position: relative;
-      z-index: 1;
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: auto;
+      gap: 12px;
     }
 
     .project-btn {
@@ -266,7 +247,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 11px 17px;
+      padding: 12px 19px;
       border-radius: 9px;
       background: linear-gradient(135deg, #5A189A, #7B2CBF);
       color: white !important;
@@ -278,26 +259,308 @@
 
     .project-btn:hover {
       background: linear-gradient(135deg, #7B2CBF, #9D4EDD);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(90,24,154,.2);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(90,24,154,.25);
     }
 
     .project-btn.secondary {
       color: #5A189A !important;
       background: transparent;
-      border: 1px solid rgba(90,24,154,.3);
+      border: 1px solid rgba(90,24,154,.35);
     }
 
     .project-btn.secondary:hover {
-      color: white !important;
       background: #5A189A;
+      color: white !important;
     }
 
-    /* BOTTOM NOTE */
+    /* ===================================
+       PREMIUM ANIMATED PDF BOX
+    =================================== */
+
+    .pdf-visual {
+      min-height: 270px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      isolation: isolate;
+      border-radius: 22px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(199,125,255,.22), transparent 58%),
+        linear-gradient(145deg, #190035, #31005E 55%, #16002D);
+      border: 1px solid rgba(199,125,255,.35);
+      box-shadow:
+        inset 0 0 35px rgba(157,78,237,.12),
+        0 15px 35px rgba(36,0,70,.17);
+      text-decoration: none;
+      transition: box-shadow .35s ease, transform .35s ease;
+    }
+
+    .pdf-visual:hover {
+      transform: scale(1.015);
+      box-shadow:
+        inset 0 0 45px rgba(199,125,255,.2),
+        0 20px 45px rgba(90,24,154,.25);
+    }
+
+    /* Background light */
+
+    .pdf-visual::before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(157,78,237,.18);
+      filter: blur(35px);
+      animation: pdfGlow 4s ease-in-out infinite alternate;
+      z-index: -1;
+    }
+
+    .pdf-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 38px,
+        rgba(224,170,255,.035) 39px,
+        transparent 40px
+      );
+      pointer-events: none;
+    }
+
+    /* Rotating orbit */
+
+    .pdf-orbit {
+      position: absolute;
+      width: 205px;
+      height: 205px;
+      border: 1px solid rgba(224,170,255,.3);
+      border-radius: 50%;
+      animation: pdfOrbit 14s linear infinite;
+    }
+
+    .pdf-orbit::before,
+    .pdf-orbit::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #E0AAFF;
+      box-shadow: 0 0 15px #C77DFF, 0 0 30px #9D4EDD;
+    }
+
+    .pdf-orbit::before {
+      top: 25px;
+      left: 13px;
+    }
+
+    .pdf-orbit::after {
+      bottom: 20px;
+      right: 12px;
+    }
+
+    .pdf-orbit-two {
+      position: absolute;
+      width: 245px;
+      height: 120px;
+      border: 1px solid rgba(157,78,237,.35);
+      border-radius: 50%;
+      transform: rotate(-35deg);
+      animation: pdfOrbitTwo 10s linear infinite;
+    }
+
+    /* Floating PDF document */
+
+    .pdf-document {
+      position: relative;
+      width: 118px;
+      height: 148px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(145deg, #ffffff, #f1e6ff);
+      box-shadow:
+        0 18px 35px rgba(0,0,0,.28),
+        0 0 30px rgba(199,125,255,.35);
+      z-index: 2;
+      animation: pdfFloat 3.5s ease-in-out infinite;
+    }
+
+    .pdf-document::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(225deg, #d8b3ff 50%, #eadcff 50%);
+      border-radius: 0 11px 0 5px;
+    }
+
+    .pdf-symbol {
+      font-family: "Manrope", sans-serif;
+      font-size: 34px;
+      font-weight: 800;
+      color: #8B1E3F;
+      letter-spacing: -2px;
+    }
+
+    .pdf-document-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 62px;
+    }
+
+    .pdf-document-lines span {
+      height: 4px;
+      border-radius: 5px;
+      background: #C8B4DB;
+    }
+
+    .pdf-document-lines span:nth-child(2) {
+      width: 80%;
+    }
+
+    .pdf-document-lines span:nth-child(3) {
+      width: 60%;
+    }
+
+    .pdf-tag {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: white;
+      background: #8B1E3F;
+      padding: 5px 13px;
+      border-radius: 4px;
+    }
+
+    /* Floating particles */
+
+    .pdf-particle {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #E0AAFF;
+      box-shadow: 0 0 12px #C77DFF;
+      animation: particleFloat 4s ease-in-out infinite;
+    }
+
+    .particle-one {
+      top: 22%;
+      left: 23%;
+    }
+
+    .particle-two {
+      top: 70%;
+      right: 20%;
+      animation-delay: 1s;
+    }
+
+    .particle-three {
+      top: 30%;
+      right: 22%;
+      animation-delay: 2s;
+    }
+
+    .particle-four {
+      bottom: 17%;
+      left: 27%;
+      animation-delay: 1.5s;
+    }
+
+    /* Scanning line */
+
+    .pdf-scan {
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      top: 20%;
+      background: linear-gradient(90deg, transparent, #E0AAFF, transparent);
+      box-shadow: 0 0 12px #C77DFF;
+      animation: pdfScan 4s ease-in-out infinite;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .pdf-caption {
+      position: absolute;
+      bottom: 18px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: rgba(255,255,255,.75);
+      font-size: 10px;
+      letter-spacing: 3px;
+      font-weight: 700;
+      z-index: 4;
+    }
+
+    /* ===================================
+       ANIMATIONS
+    =================================== */
+
+    @keyframes pdfFloat {
+      0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+      }
+      50% {
+        transform: translateY(-17px) rotate(4deg);
+      }
+    }
+
+    @keyframes pdfOrbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pdfOrbitTwo {
+      from { transform: rotate(-35deg); }
+      to { transform: rotate(325deg); }
+    }
+
+    @keyframes pdfGlow {
+      from { transform: scale(.8); opacity: .5; }
+      to { transform: scale(1.3); opacity: 1; }
+    }
+
+    @keyframes particleFloat {
+      0%, 100% {
+        transform: translateY(0) scale(.7);
+        opacity: .4;
+      }
+      50% {
+        transform: translateY(-20px) scale(1.5);
+        opacity: 1;
+      }
+    }
+
+    @keyframes pdfScan {
+      0% { top: 15%; opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { top: 85%; opacity: 0; }
+    }
+
+    /* ===================================
+       BOTTOM NOTE
+    =================================== */
 
     .portfolio-note {
-      margin: 15px auto 0;
-      padding: 30px;
+      margin: 45px auto 0;
+      padding: 35px;
       border-radius: 18px;
       text-align: center;
       background: linear-gradient(120deg, #240046, #5A189A);
@@ -317,43 +580,104 @@
       margin: 0;
     }
 
-    @media (max-width: 700px) {
+    /* ===================================
+       RESPONSIVE
+    =================================== */
+
+    @media (max-width: 800px) {
+      .project-row {
+        gap: 28px;
+        padding: 25px;
+        min-height: 300px;
+      }
+
+      .pdf-visual {
+        min-height: 240px;
+      }
+
+      .pdf-orbit {
+        width: 175px;
+        height: 175px;
+      }
+
+      .pdf-orbit-two {
+        width: 210px;
+      }
+
+      .pdf-document {
+        transform: scale(.9);
+      }
+    }
+
+    @media (max-width: 650px) {
       .portfolio-hero {
         min-height: 430px;
         padding: 115px 20px 70px;
       }
 
-      .portfolio-projects {
-        padding: 25px 17px 70px;
-      }
-
-      .project-grid {
-        grid-template-columns: 1fr;
-        gap: 18px;
-      }
-
-      .project-card {
-        padding: 24px;
-        min-height: 250px;
-      }
-
       .portfolio-intro {
-        padding: 65px 20px 25px;
+        padding: 65px 20px 35px;
+      }
+
+      .portfolio-projects {
+        padding: 20px 16px 70px;
+      }
+
+      .project-list {
+        gap: 20px;
+      }
+
+      .project-row {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 22px;
+        min-height: auto;
+      }
+
+      .project-row:nth-child(even) .project-content,
+      .project-row:nth-child(even) .pdf-visual {
+        order: initial;
+      }
+
+      .project-content h3 {
+        font-size: 27px;
+      }
+
+      .project-content p {
+        font-size: 13px;
+      }
+
+      .pdf-visual {
+        min-height: 235px;
       }
 
       .portfolio-stat {
-        min-width: 110px;
-        padding: 12px 15px;
+        min-width: 105px;
+        padding: 12px 14px;
+      }
+
+      .portfolio-note {
+        padding: 27px 20px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .project-card,
-      .project-btn,
-      .project-card::before {
+      .pdf-visual *,
+      .pdf-visual::before,
+      .pdf-orbit,
+      .pdf-orbit-two,
+      .pdf-document,
+      .pdf-particle,
+      .pdf-scan {
+        animation: none !important;
+      }
+
+      .project-row,
+      .pdf-visual {
         transition: none;
       }
     }
+
   </style>
 </head>
 
@@ -444,397 +768,446 @@
 
     <div class="portfolio-container">
 
-      <div class="project-grid">
+      <div class="project-list">
 
 
-        <!-- PROJECT 01 -->
-        <article class="project-card reveal">
+        <!-- RESEARCH PROPOSAL -->
+        <article class="project-row reveal">
 
-          <div class="project-top">
-            <div class="project-number">01</div>
-            <span class="project-type">Research</span>
+          <div class="project-content">
+            <div class="project-label">Research & Academic Work</div>
+
+            <h3>Research Proposal</h3>
+
+            <p>
+              An academic research proposal presenting a research topic,
+              its objectives, background, research questions and proposed
+              methodology.
+            </p>
+
+            <div class="project-actions">
+              <a href="assets/pdf/project-01.pdf" target="_blank" rel="noopener" class="project-btn">
+                View Project ↗
+              </a>
+
+              <a href="assets/pdf/project-01.pdf" download class="project-btn secondary">
+                Download PDF ↓
+              </a>
+            </div>
           </div>
 
-          <h3>Research Proposal</h3>
+          <a href="assets/pdf/project-01.pdf" target="_blank" rel="noopener" class="pdf-visual" aria-label="Open Research Proposal PDF">
+            <div class="pdf-orbit"></div>
+            <div class="pdf-orbit-two"></div>
+            <div class="pdf-scan"></div>
 
-          <p>
-            An academic research proposal presenting a research topic,
-            its objectives, background, research questions and proposed
-            methodology.
-          </p>
+            <span class="pdf-particle particle-one"></span>
+            <span class="pdf-particle particle-two"></span>
+            <span class="pdf-particle particle-three"></span>
+            <span class="pdf-particle particle-four"></span>
 
-          <div class="project-actions">
-            <a href="assets/pdf/project-01.pdf" target="_blank" rel="noopener" class="project-btn">
-              View Project ↗
-            </a>
-            <a href="assets/pdf/project-01.pdf" download class="project-btn secondary">
-              Download PDF ↓
-            </a>
-          </div>
+            <div class="pdf-document">
+              <div class="pdf-symbol">PDF</div>
+              <div class="pdf-document-lines">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="pdf-tag">DOCUMENT</div>
+            </div>
+
+            <div class="pdf-caption">OPEN DOCUMENT ↗</div>
+          </a>
 
         </article>
 
 
-        <!-- PROJECT 02 -->
-        <article class="project-card reveal">
+        <!-- BLOG WRITING -->
+        <article class="project-row reveal">
 
-          <div class="project-top">
-            <div class="project-number">02</div>
-            <span class="project-type">Writing</span>
+          <div class="project-content">
+            <div class="project-label">Digital Writing</div>
+
+            <h3>Blog Writing</h3>
+
+            <p>
+              A writing project focused on developing engaging blog content
+              through topic exploration, structured writing and
+              audience-focused communication.
+            </p>
+
+            <div class="project-actions">
+              <a href="assets/pdf/project-02.pdf" target="_blank" rel="noopener" class="project-btn">
+                View Project ↗
+              </a>
+
+              <a href="assets/pdf/project-02.pdf" download class="project-btn secondary">
+                Download PDF ↓
+              </a>
+            </div>
           </div>
 
-          <h3>Blog Writing</h3>
-
-          <p>
-            A writing project focused on developing engaging blog content
-            through topic exploration, structured writing and audience-focused
-            communication.
-          </p>
-
-          <div class="project-actions">
-            <a href="assets/pdf/project-02.pdf" target="_blank" rel="noopener" class="project-btn">
-              View Project ↗
-            </a>
-            <a href="assets/pdf/project-02.pdf" download class="project-btn secondary">
-              Download PDF ↓
-            </a>
-          </div>
+          <a href="assets/pdf/project-02.pdf" target="_blank" rel="noopener" class="pdf-visual" aria-label="Open Blog Writing PDF">
+            <div class="pdf-orbit"></div>
+            <div class="pdf-orbit-two"></div>
+            <div class="pdf-scan"></div>
+            <span class="pdf-particle particle-one"></span>
+            <span class="pdf-particle particle-two"></span>
+            <span class="pdf-particle particle-three"></span>
+            <span class="pdf-particle particle-four"></span>
+            <div class="pdf-document">
+              <div class="pdf-symbol">PDF</div>
+              <div class="pdf-document-lines"><span></span><span></span><span></span></div>
+              <div class="pdf-tag">DOCUMENT</div>
+            </div>
+            <div class="pdf-caption">OPEN DOCUMENT ↗</div>
+          </a>
 
         </article>
 
 
-        <!-- PROJECT 03 -->
-        <article class="project-card reveal">
+        <!-- MASK MAKING -->
+        <article class="project-row reveal">
 
-          <div class="project-top">
-            <div class="project-number">03</div>
-            <span class="project-type">Creative Work</span>
+          <div class="project-content">
+            <div class="project-label">Creative Work</div>
+            <h3>Mask Making</h3>
+
+            <p>
+              A creative visual project exploring artistic expression,
+              design concepts and the process of transforming an idea
+              into a handmade visual creation.
+            </p>
+
+            <div class="project-actions">
+              <a href="assets/pdf/project-03.pdf" target="_blank" rel="noopener" class="project-btn">View Project ↗</a>
+              <a href="assets/pdf/project-03.pdf" download class="project-btn secondary">Download PDF ↓</a>
+            </div>
           </div>
 
-          <h3>Mask Making</h3>
-
-          <p>
-            A creative visual project exploring artistic expression,
-            design concepts and the process of transforming an idea
-            into a handmade visual creation.
-          </p>
-
-          <div class="project-actions">
-            <a href="assets/pdf/project-03.pdf" target="_blank" rel="noopener" class="project-btn">
-              View Project ↗
-            </a>
-            <a href="assets/pdf/project-03.pdf" download class="project-btn secondary">
-              Download PDF ↓
-            </a>
-          </div>
+          <a href="assets/pdf/project-03.pdf" target="_blank" rel="noopener" class="pdf-visual" aria-label="Open Mask Making PDF">
+            <div class="pdf-orbit"></div><div class="pdf-orbit-two"></div><div class="pdf-scan"></div>
+            <span class="pdf-particle particle-one"></span><span class="pdf-particle particle-two"></span><span class="pdf-particle particle-three"></span><span class="pdf-particle particle-four"></span>
+            <div class="pdf-document"><div class="pdf-symbol">PDF</div><div class="pdf-document-lines"><span></span><span></span><span></span></div><div class="pdf-tag">DOCUMENT</div></div>
+            <div class="pdf-caption">OPEN DOCUMENT ↗</div>
+          </a>
 
         </article>
 
 
-        <!-- PROJECT 04 -->
-        <article class="project-card reveal">
+        <!-- PODCAST -->
+        <article class="project-row reveal">
 
-          <div class="project-top">
-            <div class="project-number">04</div>
-            <span class="project-type">Audio Media</span>
+          <div class="project-content">
+            <div class="project-label">Audio Media</div>
+            <h3>Podcast</h3>
+
+            <p>
+              An audio storytelling project involving topic development,
+              content planning and presenting information through
+              a podcast format.
+            </p>
+
+            <div class="project-actions">
+              <a href="assets/pdf/project-04.pdf" target="_blank" rel="noopener" class="project-btn">View Project ↗</a>
+              <a href="assets/pdf/project-04.pdf" download class="project-btn secondary">Download PDF ↓</a>
+            </div>
           </div>
 
-          <h3>Podcast</h3>
-
-          <p>
-            An audio storytelling project involving topic development,
-            content planning and presenting information through
-            a podcast format.
-          </p>
-
-          <div class="project-actions">
-            <a href="assets/pdf/project-04.pdf" target="_blank" rel="noopener" class="project-btn">
-              View Project ↗
-            </a>
-            <a href="assets/pdf/project-04.pdf" download class="project-btn secondary">
-              Download PDF ↓
-            </a>
-          </div>
+          <a href="assets/pdf/project-04.pdf" target="_blank" rel="noopener" class="pdf-visual" aria-label="Open Podcast PDF">
+            <div class="pdf-orbit"></div><div class="pdf-orbit-two"></div><div class="pdf-scan"></div>
+            <span class="pdf-particle particle-one"></span><span class="pdf-particle particle-two"></span><span class="pdf-particle particle-three"></span><span class="pdf-particle particle-four"></span>
+            <div class="pdf-document"><div class="pdf-symbol">PDF</div><div class="pdf-document-lines"><span></span><span></span><span></span></div><div class="pdf-tag">DOCUMENT</div></div>
+            <div class="pdf-caption">OPEN DOCUMENT ↗</div>
+          </a>
 
         </article>
 
 
-        <!-- PROJECT 05 -->
-        <article class="project-card reveal">
+        <!-- BANGLA FEATURE STORY -->
+        <article class="project-row reveal">
 
-          <div class="project-top">
-            <div class="project-number">05</div>
-            <span class="project-type">Feature Writing</span>
+          <div class="project-content">
+            <div class="project-label">Bengali Journalism</div>
+            <h3>Bangla Feature Story</h3>
+
+            <p>
+              A Bengali feature-writing project focusing on storytelling,
+              descriptive writing and presenting a subject through
+              an engaging narrative.
+            </p>
+
+            <div class="project-actions">
+              <a href="assets/pdf/project-05.pdf" target="_blank" rel="noopener" class="project-btn">View Project ↗</a>
+              <a href="assets/pdf/project-05.pdf" download class="project-btn secondary">Download PDF ↓</a>
+            </div>
           </div>
 
-          <h3>Bangla Feature Story</h3>
-
-          <p>
-            A Bengali feature-writing project focusing on storytelling,
-            descriptive writing and presenting a subject through
-            an engaging narrative.
-          </p>
-
-          <div class="project-actions">
-            <a href="assets/pdf/project-05.pdf" target="_blank" rel="noopener" class="project-btn">
-              View Project ↗
-            </a>
-            <a href="assets/pdf/project-05.pdf" download class="project-btn secondary">
-              Download PDF ↓
-            </a>
-          </div>
+          <a href="assets/pdf/project-05.pdf" target="_blank" rel="noopener" class="pdf-visual" aria-label="Open Bangla Feature Story PDF">
+            <div class="pdf-orbit"></div><div class="pdf-orbit-two"></div><div class="pdf-scan"></div>
+            <span class="pdf-particle particle-one"></span><span class="pdf-particle particle-two"></span><span class="pdf-particle particle-three"></span><span class="pdf-particle particle-four"></span>
+            <div class="pdf-document"><div class="pdf-symbol">PDF</div><div class="pdf-document-lines"><span></span><span></span><span></span></div><div class="pdf-tag">DOCUMENT</div></div>
+            <div class="pdf-caption">OPEN DOCUMENT ↗</div>
+          </a>
 
         </article>
 
 
-        <!-- PROJECT 06 -->
-        <article class="project-card reveal">
+        <!-- TRASHION SHOW -->
+        <article class="project-row reveal">
 
-          <div class="project-top">
-            <div class="project-number">06</div>
-            <span class="project-type">Fashion & Design</span>
+          <div class="project-content">
+            <div class="project-label">Fashion & Design</div>
+            <h3>Trashion Show</h3>
+
+            <p>
+              A creative project exploring the concept of transforming
+              discarded materials into wearable designs through
+              innovation and visual presentation.
+            </p>
+
+            <div class="project-actions">
+              <a href="assets/pdf/project-06.pdf" target="_blank" rel="noopener" class="project-btn">View Project ↗</a>
+              <a href="assets/pdf/project-06.pdf" download class="project-btn secondary">Download PDF ↓</a>
+            </div>
           </div>
 
-          <h3>Trashion Show</h3>
-
-          <p>
-            A creative project exploring the concept of transforming
-            discarded materials into wearable designs through
-            innovation and visual presentation.
-          </p>
-
-          <div class="project-actions">
-            <a href="assets/pdf/project-06.pdf" target="_blank" rel="noopener" class="project-btn">
-              View Project ↗
-            </a>
-            <a href="assets/pdf/project-06.pdf" download class="project-btn secondary">
-              Download PDF ↓
-            </a>
-          </div>
+          <a href="assets/pdf/project-06.pdf" target="_blank" rel="noopener" class="pdf-visual" aria-label="Open Trashion Show PDF">
+            <div class="pdf-orbit"></div><div class="pdf-orbit-two"></div><div class="pdf-scan"></div>
+            <span class="pdf-particle particle-one"></span><span class="pdf-particle particle-two"></span><span class="pdf-particle particle-three"></span><span class="pdf-particle particle-four"></span>
+            <div class="pdf-document"><div class="pdf-symbol">PDF</div><div class="pdf-document-lines"><span></span><span></span><span></span></div><div class="pdf-tag">DOCUMENT</div></div>
+            <div class="pdf-caption">OPEN DOCUMENT ↗</div>
+          </a>
 
         </article>
 
 
-        <!-- PROJECT 07 -->
-        <article class="project-card reveal">
+        <!-- VIDEO ART -->
+        <article class="project-row reveal">
 
-          <div class="project-top">
-            <div class="project-number">07</div>
-            <span class="project-type">Visual Media</span>
+          <div class="project-content">
+            <div class="project-label">Visual Media</div>
+            <h3>Video Art</h3>
+
+            <p>
+              A visual storytelling project exploring creative expression
+              through moving images, visual composition and audiovisual
+              presentation.
+            </p>
+
+            <div class="project-actions">
+              <a href="assets/pdf/project-07.pdf" target="_blank" rel="noopener" class="project-btn">View Project ↗</a>
+              <a href="assets/pdf/project-07.pdf" download class="project-btn secondary">Download PDF ↓</a>
+            </div>
           </div>
 
-          <h3>Video Art</h3>
-
-          <p>
-            A visual storytelling project exploring creative expression
-            through moving images, visual composition and audiovisual
-            presentation.
-          </p>
-
-          <div class="project-actions">
-            <a href="assets/pdf/project-07.pdf" target="_blank" rel="noopener" class="project-btn">
-              View Project ↗
-            </a>
-            <a href="assets/pdf/project-07.pdf" download class="project-btn secondary">
-              Download PDF ↓
-            </a>
-          </div>
+          <a href="assets/pdf/project-07.pdf" target="_blank" rel="noopener" class="pdf-visual" aria-label="Open Video Art PDF">
+            <div class="pdf-orbit"></div><div class="pdf-orbit-two"></div><div class="pdf-scan"></div>
+            <span class="pdf-particle particle-one"></span><span class="pdf-particle particle-two"></span><span class="pdf-particle particle-three"></span><span class="pdf-particle particle-four"></span>
+            <div class="pdf-document"><div class="pdf-symbol">PDF</div><div class="pdf-document-lines"><span></span><span></span><span></span></div><div class="pdf-tag">DOCUMENT</div></div>
+            <div class="pdf-caption">OPEN DOCUMENT ↗</div>
+          </a>
 
         </article>
 
 
-        <!-- PROJECT 08 -->
-        <article class="project-card reveal">
+        <!-- FEATURE WRITING -->
+        <article class="project-row reveal">
 
-          <div class="project-top">
-            <div class="project-number">08</div>
-            <span class="project-type">Journalism</span>
+          <div class="project-content">
+            <div class="project-label">Journalism</div>
+            <h3>Feature Writing</h3>
+
+            <p>
+              A journalism writing project focused on developing a feature
+              story with informative content, narrative structure and
+              reader engagement.
+            </p>
+
+            <div class="project-actions">
+              <a href="assets/pdf/project-08.pdf" target="_blank" rel="noopener" class="project-btn">View Project ↗</a>
+              <a href="assets/pdf/project-08.pdf" download class="project-btn secondary">Download PDF ↓</a>
+            </div>
           </div>
 
-          <h3>Feature Writing</h3>
-
-          <p>
-            A journalism writing project focused on developing a feature
-            story with informative content, narrative structure and
-            reader engagement.
-          </p>
-
-          <div class="project-actions">
-            <a href="assets/pdf/project-08.pdf" target="_blank" rel="noopener" class="project-btn">
-              View Project ↗
-            </a>
-            <a href="assets/pdf/project-08.pdf" download class="project-btn secondary">
-              Download PDF ↓
-            </a>
-          </div>
+          <a href="assets/pdf/project-08.pdf" target="_blank" rel="noopener" class="pdf-visual" aria-label="Open Feature Writing PDF">
+            <div class="pdf-orbit"></div><div class="pdf-orbit-two"></div><div class="pdf-scan"></div>
+            <span class="pdf-particle particle-one"></span><span class="pdf-particle particle-two"></span><span class="pdf-particle particle-three"></span><span class="pdf-particle particle-four"></span>
+            <div class="pdf-document"><div class="pdf-symbol">PDF</div><div class="pdf-document-lines"><span></span><span></span><span></span></div><div class="pdf-tag">DOCUMENT</div></div>
+            <div class="pdf-caption">OPEN DOCUMENT ↗</div>
+          </a>
 
         </article>
 
 
-        <!-- PROJECT 09 -->
-        <article class="project-card reveal">
+        <!-- EXPLAINER -->
+        <article class="project-row reveal">
 
-          <div class="project-top">
-            <div class="project-number">09</div>
-            <span class="project-type">Digital Media</span>
+          <div class="project-content">
+            <div class="project-label">Digital Media</div>
+            <h3>Explainer</h3>
+
+            <p>
+              An explanatory media project designed to present a topic
+              or concept in a clear, structured and accessible format
+              for an audience.
+            </p>
+
+            <div class="project-actions">
+              <a href="assets/pdf/project-09.pdf" target="_blank" rel="noopener" class="project-btn">View Project ↗</a>
+              <a href="assets/pdf/project-09.pdf" download class="project-btn secondary">Download PDF ↓</a>
+            </div>
           </div>
 
-          <h3>Explainer</h3>
-
-          <p>
-            An explanatory media project designed to present a topic
-            or concept in a clear, structured and accessible format
-            for an audience.
-          </p>
-
-          <div class="project-actions">
-            <a href="assets/pdf/project-09.pdf" target="_blank" rel="noopener" class="project-btn">
-              View Project ↗
-            </a>
-            <a href="assets/pdf/project-09.pdf" download class="project-btn secondary">
-              Download PDF ↓
-            </a>
-          </div>
+          <a href="assets/pdf/project-09.pdf" target="_blank" rel="noopener" class="pdf-visual" aria-label="Open Explainer PDF">
+            <div class="pdf-orbit"></div><div class="pdf-orbit-two"></div><div class="pdf-scan"></div>
+            <span class="pdf-particle particle-one"></span><span class="pdf-particle particle-two"></span><span class="pdf-particle particle-three"></span><span class="pdf-particle particle-four"></span>
+            <div class="pdf-document"><div class="pdf-symbol">PDF</div><div class="pdf-document-lines"><span></span><span></span><span></span></div><div class="pdf-tag">DOCUMENT</div></div>
+            <div class="pdf-caption">OPEN DOCUMENT ↗</div>
+          </a>
 
         </article>
 
 
-        <!-- PROJECT 10 -->
-        <article class="project-card reveal">
+        <!-- MOJO NEWS REPORT -->
+        <article class="project-row reveal">
 
-          <div class="project-top">
-            <div class="project-number">10</div>
-            <span class="project-type">News Reporting</span>
+          <div class="project-content">
+            <div class="project-label">Mobile Journalism</div>
+            <h3>Mojo News Report</h3>
+
+            <p>
+              A mobile journalism project focused on reporting and
+              presenting news content using a mobile-first production
+              and storytelling approach.
+            </p>
+
+            <div class="project-actions">
+              <a href="assets/pdf/project-10.pdf" target="_blank" rel="noopener" class="project-btn">View Project ↗</a>
+              <a href="assets/pdf/project-10.pdf" download class="project-btn secondary">Download PDF ↓</a>
+            </div>
           </div>
 
-          <h3>Mojo News Report</h3>
-
-          <p>
-            A mobile journalism project focused on reporting and
-            presenting news content using a mobile-first production
-            and storytelling approach.
-          </p>
-
-          <div class="project-actions">
-            <a href="assets/pdf/project-10.pdf" target="_blank" rel="noopener" class="project-btn">
-              View Project ↗
-            </a>
-            <a href="assets/pdf/project-10.pdf" download class="project-btn secondary">
-              Download PDF ↓
-            </a>
-          </div>
+          <a href="assets/pdf/project-10.pdf" target="_blank" rel="noopener" class="pdf-visual" aria-label="Open Mojo News Report PDF">
+            <div class="pdf-orbit"></div><div class="pdf-orbit-two"></div><div class="pdf-scan"></div>
+            <span class="pdf-particle particle-one"></span><span class="pdf-particle particle-two"></span><span class="pdf-particle particle-three"></span><span class="pdf-particle particle-four"></span>
+            <div class="pdf-document"><div class="pdf-symbol">PDF</div><div class="pdf-document-lines"><span></span><span></span><span></span></div><div class="pdf-tag">DOCUMENT</div></div>
+            <div class="pdf-caption">OPEN DOCUMENT ↗</div>
+          </a>
 
         </article>
 
 
-        <!-- PROJECT 11 -->
-        <article class="project-card reveal">
+        <!-- NEWSPAPER LAYOUT DESIGN -->
+        <article class="project-row reveal">
 
-          <div class="project-top">
-            <div class="project-number">11</div>
-            <span class="project-type">Newspaper Design</span>
+          <div class="project-content">
+            <div class="project-label">Editorial Design</div>
+            <h3>Newspaper Layout Design</h3>
+
+            <p>
+              A publication design project involving newspaper page
+              arrangement, visual hierarchy, typography and the
+              presentation of editorial content.
+            </p>
+
+            <div class="project-actions">
+              <a href="assets/pdf/project-11.pdf" target="_blank" rel="noopener" class="project-btn">View Project ↗</a>
+              <a href="assets/pdf/project-11.pdf" download class="project-btn secondary">Download PDF ↓</a>
+            </div>
           </div>
 
-          <h3>Newspaper Layout Design</h3>
-
-          <p>
-            A publication design project involving newspaper page
-            arrangement, visual hierarchy, typography and the
-            presentation of editorial content.
-          </p>
-
-          <div class="project-actions">
-            <a href="assets/pdf/project-11.pdf" target="_blank" rel="noopener" class="project-btn">
-              View Project ↗
-            </a>
-            <a href="assets/pdf/project-11.pdf" download class="project-btn secondary">
-              Download PDF ↓
-            </a>
-          </div>
+          <a href="assets/pdf/project-11.pdf" target="_blank" rel="noopener" class="pdf-visual" aria-label="Open Newspaper Layout Design PDF">
+            <div class="pdf-orbit"></div><div class="pdf-orbit-two"></div><div class="pdf-scan"></div>
+            <span class="pdf-particle particle-one"></span><span class="pdf-particle particle-two"></span><span class="pdf-particle particle-three"></span><span class="pdf-particle particle-four"></span>
+            <div class="pdf-document"><div class="pdf-symbol">PDF</div><div class="pdf-document-lines"><span></span><span></span><span></span></div><div class="pdf-tag">DOCUMENT</div></div>
+            <div class="pdf-caption">OPEN DOCUMENT ↗</div>
+          </a>
 
         </article>
 
 
-        <!-- PROJECT 12 -->
-        <article class="project-card reveal">
+        <!-- LONG READ REPORT -->
+        <article class="project-row reveal">
 
-          <div class="project-top">
-            <div class="project-number">12</div>
-            <span class="project-type">Long-form Journalism</span>
+          <div class="project-content">
+            <div class="project-label">Long-form Journalism</div>
+            <h3>Long-Read Report</h3>
+
+            <p>
+              A long-form reporting project focused on presenting a subject
+              through detailed information, extended narrative and
+              an in-depth journalistic approach.
+            </p>
+
+            <div class="project-actions">
+              <a href="assets/pdf/project-12.pdf" target="_blank" rel="noopener" class="project-btn">View Project ↗</a>
+              <a href="assets/pdf/project-12.pdf" download class="project-btn secondary">Download PDF ↓</a>
+            </div>
           </div>
 
-          <h3>Long-Read Report</h3>
-
-          <p>
-            A long-form reporting project focused on presenting a subject
-            through detailed information, extended narrative and
-            an in-depth journalistic approach.
-          </p>
-
-          <div class="project-actions">
-            <a href="assets/pdf/project-12.pdf" target="_blank" rel="noopener" class="project-btn">
-              View Project ↗
-            </a>
-            <a href="assets/pdf/project-12.pdf" download class="project-btn secondary">
-              Download PDF ↓
-            </a>
-          </div>
+          <a href="assets/pdf/project-12.pdf" target="_blank" rel="noopener" class="pdf-visual" aria-label="Open Long-Read Report PDF">
+            <div class="pdf-orbit"></div><div class="pdf-orbit-two"></div><div class="pdf-scan"></div>
+            <span class="pdf-particle particle-one"></span><span class="pdf-particle particle-two"></span><span class="pdf-particle particle-three"></span><span class="pdf-particle particle-four"></span>
+            <div class="pdf-document"><div class="pdf-symbol">PDF</div><div class="pdf-document-lines"><span></span><span></span><span></span></div><div class="pdf-tag">DOCUMENT</div></div>
+            <div class="pdf-caption">OPEN DOCUMENT ↗</div>
+          </a>
 
         </article>
 
 
-        <!-- PROJECT 13 -->
-        <article class="project-card reveal">
+        <!-- INVESTIGATION REPORT I -->
+        <article class="project-row reveal">
 
-          <div class="project-top">
-            <div class="project-number">13</div>
-            <span class="project-type">Investigative Journalism</span>
+          <div class="project-content">
+            <div class="project-label">Investigative Journalism</div>
+            <h3>Investigation Report I</h3>
+
+            <p>
+              An investigative journalism project focused on examining
+              a subject, gathering information and presenting findings
+              through a structured report.
+            </p>
+
+            <div class="project-actions">
+              <a href="assets/pdf/project-13.pdf" target="_blank" rel="noopener" class="project-btn">View Project ↗</a>
+              <a href="assets/pdf/project-13.pdf" download class="project-btn secondary">Download PDF ↓</a>
+            </div>
           </div>
 
-          <h3>Investigation Report I</h3>
-
-          <p>
-            An investigative journalism project focused on examining
-            a subject, gathering information and presenting findings
-            through a structured report.
-          </p>
-
-          <div class="project-actions">
-            <a href="assets/pdf/project-13.pdf" target="_blank" rel="noopener" class="project-btn">
-              View Project ↗
-            </a>
-            <a href="assets/pdf/project-13.pdf" download class="project-btn secondary">
-              Download PDF ↓
-            </a>
-          </div>
+          <a href="assets/pdf/project-13.pdf" target="_blank" rel="noopener" class="pdf-visual" aria-label="Open Investigation Report I PDF">
+            <div class="pdf-orbit"></div><div class="pdf-orbit-two"></div><div class="pdf-scan"></div>
+            <span class="pdf-particle particle-one"></span><span class="pdf-particle particle-two"></span><span class="pdf-particle particle-three"></span><span class="pdf-particle particle-four"></span>
+            <div class="pdf-document"><div class="pdf-symbol">PDF</div><div class="pdf-document-lines"><span></span><span></span><span></span></div><div class="pdf-tag">DOCUMENT</div></div>
+            <div class="pdf-caption">OPEN DOCUMENT ↗</div>
+          </a>
 
         </article>
 
 
-        <!-- PROJECT 14 -->
-        <article class="project-card reveal">
+        <!-- INVESTIGATION REPORT II -->
+        <article class="project-row reveal">
 
-          <div class="project-top">
-            <div class="project-number">14</div>
-            <span class="project-type">Investigative Journalism</span>
+          <div class="project-content">
+            <div class="project-label">Investigative Journalism</div>
+            <h3>Investigation Report II</h3>
+
+            <p>
+              A second investigative reporting project presenting
+              research, information gathering and findings through
+              a detailed journalistic report.
+            </p>
+
+            <div class="project-actions">
+              <a href="assets/pdf/project-14.pdf" target="_blank" rel="noopener" class="project-btn">View Project ↗</a>
+              <a href="assets/pdf/project-14.pdf" download class="project-btn secondary">Download PDF ↓</a>
+            </div>
           </div>
 
-          <h3>Investigation Report II</h3>
-
-          <p>
-            A second investigative reporting project presenting
-            research, information gathering and findings through
-            a detailed journalistic report.
-          </p>
-
-          <div class="project-actions">
-            <a href="assets/pdf/project-14.pdf" target="_blank" rel="noopener" class="project-btn">
-              View Project ↗
-            </a>
-            <a href="assets/pdf/project-14.pdf" download class="project-btn secondary">
-              Download PDF ↓
-            </a>
-          </div>
+          <a href="assets/pdf/project-14.pdf" target="_blank" rel="noopener" class="pdf-visual" aria-label="Open Investigation Report II PDF">
+            <div class="pdf-orbit"></div><div class="pdf-orbit-two"></div><div class="pdf-scan"></div>
+            <span class="pdf-particle particle-one"></span><span class="pdf-particle particle-two"></span><span class="pdf-particle particle-three"></span><span class="pdf-particle particle-four"></span>
+            <div class="pdf-document"><div class="pdf-symbol">PDF</div><div class="pdf-document-lines"><span></span><span></span><span></span></div><div class="pdf-tag">DOCUMENT</div></div>
+            <div class="pdf-caption">OPEN DOCUMENT ↗</div>
+          </a>
 
         </article>
 
