@@ -1,1 +1,885 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore the academic portfolio of MD. Shamim Hossain (Sohag), featuring 14 projects in journalism, media production, research and creative communication.">
+  <meta name="theme-color" content="#10002B">
+
+  <title>Portfolio | SOHAG</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* =====================================
+       PORTFOLIO PAGE
+    ===================================== */
+
+    .portfolio-hero {
+      min-height: 480px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 130px 24px 90px;
+      overflow: hidden;
+      background:
+        linear-gradient(120deg, rgba(16,0,43,.88), rgba(36,0,70,.72)),
+        url("./assets/images/ulab.jpg") center/cover no-repeat;
+    }
+
+    .portfolio-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, transparent 0%, rgba(16,0,43,.35) 100%);
+    }
+
+    .portfolio-hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 850px;
+    }
+
+    .portfolio-hero .eyebrow {
+      color: #E0AAFF;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .portfolio-hero h1 {
+      color: #fff;
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.1;
+      font-weight: 800;
+      margin: 0 0 22px;
+    }
+
+    .portfolio-hero h1 span {
+      background: linear-gradient(90deg, #C77DFF, #E0AAFF, #fff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .portfolio-hero p {
+      max-width: 680px;
+      margin: 0 auto;
+      color: rgba(255,255,255,.84);
+      font-size: 16px;
+      line-height: 1.9;
+    }
+
+    .portfolio-stats {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 35px;
+    }
+
+    .portfolio-stat {
+      min-width: 135px;
+      padding: 15px 22px;
+      border: 1px solid rgba(224,170,255,.35);
+      background: rgba(255,255,255,.09);
+      backdrop-filter: blur(12px);
+      border-radius: 14px;
+      color: white;
+    }
+
+    .portfolio-stat strong {
+      display: block;
+      font-family: "Manrope", sans-serif;
+      font-size: 25px;
+      color: #E0AAFF;
+    }
+
+    .portfolio-stat span {
+      font-size: 12px;
+      color: rgba(255,255,255,.75);
+    }
+
+    /* INTRO */
+
+    .portfolio-intro {
+      max-width: 850px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 85px 24px 35px;
+    }
+
+    .portfolio-intro .eyebrow {
+      color: #9D4EDD;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .portfolio-intro h2 {
+      color: #240046;
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(29px, 4vw, 43px);
+      margin: 14px 0;
+      font-weight: 800;
+    }
+
+    .portfolio-intro p {
+      color: #666078;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    /* PROJECT GRID */
+
+    .portfolio-projects {
+      padding: 35px 24px 100px;
+    }
+
+    .portfolio-container {
+      width: min(1160px, 100%);
+      margin: 0 auto;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 25px;
+    }
+
+    .project-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 270px;
+      padding: 30px;
+      border-radius: 20px;
+      border: 1px solid rgba(157,78,191,.15);
+      background: linear-gradient(145deg, #fff, #faf5ff);
+      box-shadow: 0 12px 35px rgba(36,0,70,.07);
+      overflow: hidden;
+      transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      right: -65px;
+      top: -65px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(199,125,255,.23), transparent 70%);
+      transition: transform .4s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(157,78,191,.4);
+      box-shadow: 0 20px 45px rgba(36,0,70,.13);
+    }
+
+    .project-card:hover::before {
+      transform: scale(1.6);
+    }
+
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 23px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .project-number {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #5A189A, #9D4EDD);
+      color: white;
+      font-family: "Manrope", sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 7px 18px rgba(90,24,154,.2);
+    }
+
+    .project-type {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #8A45B5;
+      background: rgba(157,78,237,.09);
+      padding: 8px 12px;
+      border-radius: 30px;
+      text-transform: uppercase;
+    }
+
+    .project-card h3 {
+      position: relative;
+      z-index: 1;
+      color: #240046;
+      font-family: "Manrope", sans-serif;
+      font-size: 21px;
+      line-height: 1.4;
+      font-weight: 800;
+      margin: 0 0 12px;
+    }
+
+    .project-card p {
+      position: relative;
+      z-index: 1;
+      color: #6C6578;
+      font-size: 14px;
+      line-height: 1.85;
+      margin: 0 0 25px;
+      flex: 1;
+    }
+
+    .project-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .project-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 17px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #5A189A, #7B2CBF);
+      color: white !important;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all .3s ease;
+    }
+
+    .project-btn:hover {
+      background: linear-gradient(135deg, #7B2CBF, #9D4EDD);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(90,24,154,.2);
+    }
+
+    .project-btn.secondary {
+      color: #5A189A !important;
+      background: transparent;
+      border: 1px solid rgba(90,24,154,.3);
+    }
+
+    .project-btn.secondary:hover {
+      color: white !important;
+      background: #5A189A;
+    }
+
+    /* BOTTOM NOTE */
+
+    .portfolio-note {
+      margin: 15px auto 0;
+      padding: 30px;
+      border-radius: 18px;
+      text-align: center;
+      background: linear-gradient(120deg, #240046, #5A189A);
+      color: white;
+    }
+
+    .portfolio-note h3 {
+      font-family: "Manrope", sans-serif;
+      font-size: 22px;
+      margin: 0 0 10px;
+    }
+
+    .portfolio-note p {
+      color: rgba(255,255,255,.8);
+      font-size: 14px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    @media (max-width: 700px) {
+      .portfolio-hero {
+        min-height: 430px;
+        padding: 115px 20px 70px;
+      }
+
+      .portfolio-projects {
+        padding: 25px 17px 70px;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .project-card {
+        padding: 24px;
+        min-height: 250px;
+      }
+
+      .portfolio-intro {
+        padding: 65px 20px 25px;
+      }
+
+      .portfolio-stat {
+        min-width: 110px;
+        padding: 12px 15px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .project-card,
+      .project-btn,
+      .project-card::before {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="nav-container">
+
+      <a href="index.html" class="brand">SOHAG<span>.</span></a>
+
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="primary-navigation" id="primary-navigation">
+        <a href="index.html" class="nav-link">HOME</a>
+        <a href="about.html" class="nav-link">ABOUT ME</a>
+        <a href="portfolio.html" class="nav-link active">PORTFOLIO</a>
+        <a href="activities.html" class="nav-link">EXTRACURRICULAR ACTIVITIES</a>
+        <a href="contact.html" class="nav-link">CONTACT</a>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <!-- HERO -->
+  <section class="portfolio-hero">
+
+    <div class="portfolio-hero-content">
+
+      <div class="eyebrow">MY ACADEMIC WORK</div>
+
+      <h1>My Creative <span>Portfolio</span></h1>
+
+      <p>
+        A collection of academic projects reflecting my journey in
+        journalism, media production, storytelling, research and creative
+        communication.
+      </p>
+
+      <div class="portfolio-stats">
+
+        <div class="portfolio-stat">
+          <strong>14</strong>
+          <span>Academic Projects</span>
+        </div>
+
+        <div class="portfolio-stat">
+          <strong>01</strong>
+          <span>Creative Journey</span>
+        </div>
+
+        <div class="portfolio-stat">
+          <strong>PDF</strong>
+          <span>Project Documents</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- INTRO -->
+  <section class="portfolio-intro">
+
+    <div class="eyebrow">SELECTED PROJECTS</div>
+
+    <h2>Academic Project Showcase</h2>
+
+    <p>
+      These projects represent different areas of my academic and creative
+      work. Each project explores a particular form of communication,
+      journalism, media production or visual storytelling.
+      Open the project documents to explore the complete work.
+    </p>
+
+  </section>
+
+
+  <!-- PROJECTS -->
+  <section class="portfolio-projects">
+
+    <div class="portfolio-container">
+
+      <div class="project-grid">
+
+
+        <!-- PROJECT 01 -->
+        <article class="project-card reveal">
+
+          <div class="project-top">
+            <div class="project-number">01</div>
+            <span class="project-type">Research</span>
+          </div>
+
+          <h3>Research Proposal</h3>
+
+          <p>
+            An academic research proposal presenting a research topic,
+            its objectives, background, research questions and proposed
+            methodology.
+          </p>
+
+          <div class="project-actions">
+            <a href="assets/pdf/project-01.pdf" target="_blank" rel="noopener" class="project-btn">
+              View Project ↗
+            </a>
+            <a href="assets/pdf/project-01.pdf" download class="project-btn secondary">
+              Download PDF ↓
+            </a>
+          </div>
+
+        </article>
+
+
+        <!-- PROJECT 02 -->
+        <article class="project-card reveal">
+
+          <div class="project-top">
+            <div class="project-number">02</div>
+            <span class="project-type">Writing</span>
+          </div>
+
+          <h3>Blog Writing</h3>
+
+          <p>
+            A writing project focused on developing engaging blog content
+            through topic exploration, structured writing and audience-focused
+            communication.
+          </p>
+
+          <div class="project-actions">
+            <a href="assets/pdf/project-02.pdf" target="_blank" rel="noopener" class="project-btn">
+              View Project ↗
+            </a>
+            <a href="assets/pdf/project-02.pdf" download class="project-btn secondary">
+              Download PDF ↓
+            </a>
+          </div>
+
+        </article>
+
+
+        <!-- PROJECT 03 -->
+        <article class="project-card reveal">
+
+          <div class="project-top">
+            <div class="project-number">03</div>
+            <span class="project-type">Creative Work</span>
+          </div>
+
+          <h3>Mask Making</h3>
+
+          <p>
+            A creative visual project exploring artistic expression,
+            design concepts and the process of transforming an idea
+            into a handmade visual creation.
+          </p>
+
+          <div class="project-actions">
+            <a href="assets/pdf/project-03.pdf" target="_blank" rel="noopener" class="project-btn">
+              View Project ↗
+            </a>
+            <a href="assets/pdf/project-03.pdf" download class="project-btn secondary">
+              Download PDF ↓
+            </a>
+          </div>
+
+        </article>
+
+
+        <!-- PROJECT 04 -->
+        <article class="project-card reveal">
+
+          <div class="project-top">
+            <div class="project-number">04</div>
+            <span class="project-type">Audio Media</span>
+          </div>
+
+          <h3>Podcast</h3>
+
+          <p>
+            An audio storytelling project involving topic development,
+            content planning and presenting information through
+            a podcast format.
+          </p>
+
+          <div class="project-actions">
+            <a href="assets/pdf/project-04.pdf" target="_blank" rel="noopener" class="project-btn">
+              View Project ↗
+            </a>
+            <a href="assets/pdf/project-04.pdf" download class="project-btn secondary">
+              Download PDF ↓
+            </a>
+          </div>
+
+        </article>
+
+
+        <!-- PROJECT 05 -->
+        <article class="project-card reveal">
+
+          <div class="project-top">
+            <div class="project-number">05</div>
+            <span class="project-type">Feature Writing</span>
+          </div>
+
+          <h3>Bangla Feature Story</h3>
+
+          <p>
+            A Bengali feature-writing project focusing on storytelling,
+            descriptive writing and presenting a subject through
+            an engaging narrative.
+          </p>
+
+          <div class="project-actions">
+            <a href="assets/pdf/project-05.pdf" target="_blank" rel="noopener" class="project-btn">
+              View Project ↗
+            </a>
+            <a href="assets/pdf/project-05.pdf" download class="project-btn secondary">
+              Download PDF ↓
+            </a>
+          </div>
+
+        </article>
+
+
+        <!-- PROJECT 06 -->
+        <article class="project-card reveal">
+
+          <div class="project-top">
+            <div class="project-number">06</div>
+            <span class="project-type">Fashion & Design</span>
+          </div>
+
+          <h3>Trashion Show</h3>
+
+          <p>
+            A creative project exploring the concept of transforming
+            discarded materials into wearable designs through
+            innovation and visual presentation.
+          </p>
+
+          <div class="project-actions">
+            <a href="assets/pdf/project-06.pdf" target="_blank" rel="noopener" class="project-btn">
+              View Project ↗
+            </a>
+            <a href="assets/pdf/project-06.pdf" download class="project-btn secondary">
+              Download PDF ↓
+            </a>
+          </div>
+
+        </article>
+
+
+        <!-- PROJECT 07 -->
+        <article class="project-card reveal">
+
+          <div class="project-top">
+            <div class="project-number">07</div>
+            <span class="project-type">Visual Media</span>
+          </div>
+
+          <h3>Video Art</h3>
+
+          <p>
+            A visual storytelling project exploring creative expression
+            through moving images, visual composition and audiovisual
+            presentation.
+          </p>
+
+          <div class="project-actions">
+            <a href="assets/pdf/project-07.pdf" target="_blank" rel="noopener" class="project-btn">
+              View Project ↗
+            </a>
+            <a href="assets/pdf/project-07.pdf" download class="project-btn secondary">
+              Download PDF ↓
+            </a>
+          </div>
+
+        </article>
+
+
+        <!-- PROJECT 08 -->
+        <article class="project-card reveal">
+
+          <div class="project-top">
+            <div class="project-number">08</div>
+            <span class="project-type">Journalism</span>
+          </div>
+
+          <h3>Feature Writing</h3>
+
+          <p>
+            A journalism writing project focused on developing a feature
+            story with informative content, narrative structure and
+            reader engagement.
+          </p>
+
+          <div class="project-actions">
+            <a href="assets/pdf/project-08.pdf" target="_blank" rel="noopener" class="project-btn">
+              View Project ↗
+            </a>
+            <a href="assets/pdf/project-08.pdf" download class="project-btn secondary">
+              Download PDF ↓
+            </a>
+          </div>
+
+        </article>
+
+
+        <!-- PROJECT 09 -->
+        <article class="project-card reveal">
+
+          <div class="project-top">
+            <div class="project-number">09</div>
+            <span class="project-type">Digital Media</span>
+          </div>
+
+          <h3>Explainer</h3>
+
+          <p>
+            An explanatory media project designed to present a topic
+            or concept in a clear, structured and accessible format
+            for an audience.
+          </p>
+
+          <div class="project-actions">
+            <a href="assets/pdf/project-09.pdf" target="_blank" rel="noopener" class="project-btn">
+              View Project ↗
+            </a>
+            <a href="assets/pdf/project-09.pdf" download class="project-btn secondary">
+              Download PDF ↓
+            </a>
+          </div>
+
+        </article>
+
+
+        <!-- PROJECT 10 -->
+        <article class="project-card reveal">
+
+          <div class="project-top">
+            <div class="project-number">10</div>
+            <span class="project-type">News Reporting</span>
+          </div>
+
+          <h3>Mojo News Report</h3>
+
+          <p>
+            A mobile journalism project focused on reporting and
+            presenting news content using a mobile-first production
+            and storytelling approach.
+          </p>
+
+          <div class="project-actions">
+            <a href="assets/pdf/project-10.pdf" target="_blank" rel="noopener" class="project-btn">
+              View Project ↗
+            </a>
+            <a href="assets/pdf/project-10.pdf" download class="project-btn secondary">
+              Download PDF ↓
+            </a>
+          </div>
+
+        </article>
+
+
+        <!-- PROJECT 11 -->
+        <article class="project-card reveal">
+
+          <div class="project-top">
+            <div class="project-number">11</div>
+            <span class="project-type">Newspaper Design</span>
+          </div>
+
+          <h3>Newspaper Layout Design</h3>
+
+          <p>
+            A publication design project involving newspaper page
+            arrangement, visual hierarchy, typography and the
+            presentation of editorial content.
+          </p>
+
+          <div class="project-actions">
+            <a href="assets/pdf/project-11.pdf" target="_blank" rel="noopener" class="project-btn">
+              View Project ↗
+            </a>
+            <a href="assets/pdf/project-11.pdf" download class="project-btn secondary">
+              Download PDF ↓
+            </a>
+          </div>
+
+        </article>
+
+
+        <!-- PROJECT 12 -->
+        <article class="project-card reveal">
+
+          <div class="project-top">
+            <div class="project-number">12</div>
+            <span class="project-type">Long-form Journalism</span>
+          </div>
+
+          <h3>Long-Read Report</h3>
+
+          <p>
+            A long-form reporting project focused on presenting a subject
+            through detailed information, extended narrative and
+            an in-depth journalistic approach.
+          </p>
+
+          <div class="project-actions">
+            <a href="assets/pdf/project-12.pdf" target="_blank" rel="noopener" class="project-btn">
+              View Project ↗
+            </a>
+            <a href="assets/pdf/project-12.pdf" download class="project-btn secondary">
+              Download PDF ↓
+            </a>
+          </div>
+
+        </article>
+
+
+        <!-- PROJECT 13 -->
+        <article class="project-card reveal">
+
+          <div class="project-top">
+            <div class="project-number">13</div>
+            <span class="project-type">Investigative Journalism</span>
+          </div>
+
+          <h3>Investigation Report I</h3>
+
+          <p>
+            An investigative journalism project focused on examining
+            a subject, gathering information and presenting findings
+            through a structured report.
+          </p>
+
+          <div class="project-actions">
+            <a href="assets/pdf/project-13.pdf" target="_blank" rel="noopener" class="project-btn">
+              View Project ↗
+            </a>
+            <a href="assets/pdf/project-13.pdf" download class="project-btn secondary">
+              Download PDF ↓
+            </a>
+          </div>
+
+        </article>
+
+
+        <!-- PROJECT 14 -->
+        <article class="project-card reveal">
+
+          <div class="project-top">
+            <div class="project-number">14</div>
+            <span class="project-type">Investigative Journalism</span>
+          </div>
+
+          <h3>Investigation Report II</h3>
+
+          <p>
+            A second investigative reporting project presenting
+            research, information gathering and findings through
+            a detailed journalistic report.
+          </p>
+
+          <div class="project-actions">
+            <a href="assets/pdf/project-14.pdf" target="_blank" rel="noopener" class="project-btn">
+              View Project ↗
+            </a>
+            <a href="assets/pdf/project-14.pdf" download class="project-btn secondary">
+              Download PDF ↓
+            </a>
+          </div>
+
+        </article>
+
+
+      </div>
+
+
+      <!-- BOTTOM NOTE -->
+      <div class="portfolio-note reveal">
+
+        <h3>Every Project Tells a Story.</h3>
+
+        <p>
+          Explore my academic work to discover my approach to
+          journalism, research, creativity and media communication.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <div class="footer-content">
+      <a href="index.html" class="brand">SOHAG<span>.</span></a>
+
+      <p>
+        Journalist | Research Assistant | Media Professional
+      </p>
+
+      <p>
+        © <span id="current-year"></span> SOHAG. All Rights Reserved.
+      </p>
+    </div>
+
+  </footer>
+
+
+  <button class="back-to-top" aria-label="Back to top">↑</button>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
