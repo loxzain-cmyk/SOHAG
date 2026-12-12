@@ -1,1 +1,735 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Learn more about MD. Shamim Hossain (Sohag), Journalist, Research Assistant and Media Professional.">
+
+  <meta name="theme-color" content="#10002B">
+
+  <title>About Me | MD. Shamim Hossain (Sohag)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* ===================================
+       ABOUT PAGE STYLES
+    =================================== */
+
+    .about-hero {
+      position: relative;
+      display: flex;
+      min-height: 570px;
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        linear-gradient(90deg, rgba(16,0,43,.96), rgba(36,0,70,.68), rgba(16,0,43,.25)),
+        url("assets/images/hero-background.jpg") center/cover no-repeat;
+    }
+
+    .about-hero::after {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      content: "";
+      background: linear-gradient(0deg, #10002B, transparent 45%);
+    }
+
+    .about-hero-content {
+      padding-top: 110px;
+      padding-bottom: 90px;
+    }
+
+    .about-hero h1 {
+      max-width: 850px;
+      margin-bottom: 22px;
+      color: #fff;
+      font-size: clamp(3.3rem, 8vw, 6.5rem);
+      font-weight: 900;
+      letter-spacing: -.07em;
+    }
+
+    .about-hero h1 span {
+      color: var(--purple-300);
+    }
+
+    .about-hero p {
+      max-width: 650px;
+      color: rgba(255,255,255,.82);
+      font-size: 1.05rem;
+      line-height: 1.9;
+    }
+
+    .about-breadcrumb {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+      color: var(--purple-200);
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .about-breadcrumb a {
+      color: rgba(255,255,255,.75);
+    }
+
+    .about-breadcrumb a:hover {
+      color: #fff;
+    }
+
+    /* Profile */
+
+    .about-profile {
+      position: relative;
+      background:
+        radial-gradient(ellipse at 90% 20%, rgba(123,44,191,.16), transparent 35%),
+        #10002B;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      align-items: center;
+      gap: clamp(40px, 8vw, 100px);
+    }
+
+    .profile-visual {
+      position: relative;
+      max-width: 420px;
+      margin: auto;
+    }
+
+    .profile-visual img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border: 1px solid rgba(224,170,255,.4);
+      border-radius: 22px;
+      box-shadow: 0 25px 65px rgba(0,0,0,.4);
+    }
+
+    .profile-visual::before {
+      position: absolute;
+      z-index: -1;
+      inset: 18px -18px -18px 18px;
+      border: 1px solid rgba(199,125,255,.45);
+      border-radius: 22px;
+      content: "";
+    }
+
+    .profile-copy h2 {
+      margin-bottom: 24px;
+    }
+
+    .profile-copy > p:not(.eyebrow) {
+      margin-bottom: 17px;
+      color: var(--text-soft);
+      font-size: .96rem;
+      line-height: 1.9;
+    }
+
+    .profile-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 27px;
+    }
+
+    .profile-tags span {
+      padding: 9px 15px;
+      border: 1px solid rgba(199,125,255,.3);
+      border-radius: 999px;
+      color: var(--purple-200);
+      background: rgba(90,24,154,.15);
+      font-size: .7rem;
+      font-weight: 700;
+    }
+
+    /* Research */
+
+    .research-section {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #190333, #240046 60%, #10002B);
+    }
+
+    .research-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 35px;
+      padding: clamp(28px, 5vw, 55px);
+      border: 1px solid rgba(224,170,255,.23);
+      border-radius: 25px;
+      background: rgba(16,0,43,.48);
+      box-shadow: 0 25px 65px rgba(0,0,0,.22);
+      backdrop-filter: blur(14px);
+    }
+
+    .research-card h3 {
+      margin-bottom: 18px;
+      color: #fff;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+    }
+
+    .research-card p {
+      max-width: 750px;
+      margin-bottom: 16px;
+      color: var(--text-soft);
+      line-height: 1.9;
+    }
+
+    .research-label {
+      display: inline-block;
+      margin-bottom: 15px;
+      color: var(--purple-200);
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    .research-icon {
+      display: grid;
+      width: 115px;
+      height: 115px;
+      place-items: center;
+      border: 1px solid rgba(224,170,255,.35);
+      border-radius: 25px;
+      color: var(--purple-200);
+      background: linear-gradient(145deg, #5A189A, #240046);
+      box-shadow: 0 0 40px rgba(157,78,221,.2);
+      font-size: 2.7rem;
+    }
+
+    .research-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      color: var(--purple-200);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      transition: gap .3s ease, color .3s ease;
+    }
+
+    .research-link:hover {
+      gap: 19px;
+      color: #fff;
+    }
+
+    /* Awards */
+
+    .awards-section {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(90,24,154,.18), transparent 50%),
+        #10002B;
+    }
+
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .award-card {
+      position: relative;
+      min-height: 270px;
+      padding: 30px 25px;
+      overflow: hidden;
+      border: 1px solid rgba(224,170,255,.18);
+      border-radius: 21px;
+      background: linear-gradient(145deg, rgba(90,24,154,.3), rgba(36,0,70,.3));
+      transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+    }
+
+    .award-card:hover {
+      transform: translateY(-9px);
+      border-color: rgba(199,125,255,.6);
+      box-shadow: 0 20px 45px rgba(0,0,0,.3), 0 0 25px rgba(157,78,221,.12);
+    }
+
+    .award-icon {
+      display: grid;
+      width: 57px;
+      height: 57px;
+      margin-bottom: 25px;
+      place-items: center;
+      border: 1px solid rgba(224,170,255,.3);
+      border-radius: 16px;
+      color: var(--purple-200);
+      background: rgba(123,44,191,.2);
+      font-size: 1.5rem;
+    }
+
+    .award-card h3 {
+      margin-bottom: 13px;
+      color: #fff;
+      font-size: 1.2rem;
+      line-height: 1.45;
+    }
+
+    .award-card p {
+      color: var(--purple-200);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+
+    .award-card::after {
+      position: absolute;
+      right: -45px;
+      bottom: -55px;
+      width: 150px;
+      height: 150px;
+      border: 1px solid rgba(199,125,255,.12);
+      border-radius: 50%;
+      content: "";
+      box-shadow: 0 0 0 20px rgba(199,125,255,.025);
+    }
+
+    /* CV Viewer */
+
+    .cv-section {
+      padding: 100px 0;
+      background: linear-gradient(180deg, #190333, #10002B);
+    }
+
+    .cv-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 25px;
+      margin-bottom: 35px;
+    }
+
+    .cv-heading h2 {
+      margin-bottom: 12px;
+    }
+
+    .cv-heading p {
+      color: var(--text-muted);
+      font-size: .9rem;
+    }
+
+    .cv-viewer {
+      height: 850px;
+      overflow: hidden;
+      border: 1px solid rgba(224,170,255,.3);
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 25px 70px rgba(0,0,0,.35), 0 0 35px rgba(157,78,221,.12);
+    }
+
+    .cv-viewer iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #fff;
+    }
+
+    .cv-fallback {
+      margin-top: 17px;
+      color: var(--text-muted);
+      font-size: .82rem;
+      text-align: center;
+    }
+
+    .cv-fallback a {
+      color: var(--purple-200);
+      text-decoration: underline;
+    }
+
+    /* Page responsive */
+
+    @media (max-width: 820px) {
+      .about-hero {
+        min-height: 520px;
+      }
+
+      .profile-grid {
+        grid-template-columns: 1fr;
+        gap: 55px;
+      }
+
+      .profile-visual {
+        width: min(80%, 350px);
+      }
+
+      .research-card {
+        grid-template-columns: 1fr;
+      }
+
+      .research-icon {
+        width: 85px;
+        height: 85px;
+        font-size: 2rem;
+      }
+
+      .awards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .cv-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .cv-viewer {
+        height: 700px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .about-hero {
+        min-height: 540px;
+        background-position: 60% center;
+      }
+
+      .about-hero-content {
+        padding-top: 125px;
+      }
+
+      .about-hero h1 {
+        font-size: clamp(3rem, 14vw, 4.5rem);
+      }
+
+      .about-hero p {
+        font-size: .92rem;
+      }
+
+      .awards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .award-card {
+        min-height: 225px;
+      }
+
+      .cv-section {
+        padding: 70px 0;
+      }
+
+      .cv-viewer {
+        height: 570px;
+        border-radius: 12px;
+      }
+
+      .cv-heading .button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container nav-container">
+
+      <a href="index.html" class="brand">
+        SOHAG<span>.</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="primary-navigation" id="primary-navigation">
+        <a href="index.html" class="nav-link">HOME</a>
+        <a href="about.html" class="nav-link active">ABOUT ME</a>
+        <a href="portfolio.html" class="nav-link">PORTFOLIO</a>
+        <a href="activities.html" class="nav-link">EXTRACURRICULAR ACTIVITIES</a>
+        <a href="contact.html" class="nav-link">CONTACT</a>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <!-- HERO -->
+  <section class="about-hero">
+
+    <div class="container about-hero-content reveal">
+
+      <div class="about-breadcrumb">
+        <a href="index.html">HOME</a>
+        <span>/</span>
+        <span>ABOUT ME</span>
+      </div>
+
+      <p class="eyebrow">GET TO KNOW ME</p>
+
+      <h1>
+        About <span>Me.</span>
+      </h1>
+
+      <p>
+        A journalist, researcher and media professional passionate
+        about storytelling, meaningful communication and impactful
+        research.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- ABOUT PROFILE -->
+  <section class="about-profile section">
+
+    <div class="container profile-grid">
+
+      <div class="profile-visual reveal reveal-left">
+        <img
+          src="assets/images/profile-photo.jpg"
+          alt="MD. Shamim Hossain (Sohag)"
+          loading="lazy"
+        >
+      </div>
+
+      <div class="profile-copy reveal reveal-right">
+
+        <p class="eyebrow">WHO I AM</p>
+
+        <h2>
+          MD. Shamim Hossain <span>(Sohag)</span>
+        </h2>
+
+        <p>
+          I am a Media Studies and Journalism graduate from the
+          University of Liberal Arts Bangladesh (ULAB), with an
+          interest in journalism, research and professional media
+          production.
+        </p>
+
+        <p>
+          My professional journey includes exposure to television
+          journalism, digital storytelling, media production and
+          research. I value accurate information, thoughtful
+          storytelling and communication that creates meaningful
+          impact.
+        </p>
+
+        <p>
+          I am continuously exploring opportunities to develop my
+          skills, contribute to meaningful projects and grow as a
+          media professional.
+        </p>
+
+        <div class="profile-tags">
+          <span>Journalism</span>
+          <span>Research</span>
+          <span>Media Production</span>
+          <span>Digital Storytelling</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- RESEARCH EXPERIENCE -->
+  <section class="research-section section">
+
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <p class="eyebrow">RESEARCH EXPERIENCE</p>
+        <h2>Research <span>Assistant.</span></h2>
+        <p>
+          Contributing to academic research through a collaborative
+          research project.
+        </p>
+      </div>
+
+      <div class="research-card reveal">
+
+        <div>
+
+          <span class="research-label">
+            PROFESSIONAL RESEARCH EXPERIENCE
+          </span>
+
+          <h3>Research Assistant</h3>
+
+          <p>
+            Working as a Research Assistant for a PhD project at the
+            Faculty of Information Technology, Monash University,
+            Australia.
+          </p>
+
+          <p>
+            The research project is connected with Coastal Connect,
+            providing an opportunity to contribute to an academic
+            research initiative.
+          </p>
+
+          <a
+            href="https://coastalconnectbd.com/"
+            class="research-link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            EXPLORE COASTAL CONNECT <span>↗</span>
+          </a>
+
+        </div>
+
+        <div class="research-icon" aria-hidden="true">
+          ✦
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- AWARDS -->
+  <section class="awards-section section">
+
+    <div class="container">
+
+      <div class="section-heading reveal">
+
+        <p class="eyebrow">RECOGNITION & ACHIEVEMENTS</p>
+
+        <h2>Awards & <span>Honours.</span></h2>
+
+        <p>
+          Recognition received for contributions to media,
+          journalism and storytelling.
+        </p>
+
+      </div>
+
+      <div class="awards-grid">
+
+        <article class="award-card reveal">
+          <div class="award-icon">🏆</div>
+          <h3>Best Program Award</h3>
+          <p>SPRING 2025</p>
+        </article>
+
+        <article class="award-card reveal">
+          <div class="award-icon">✦</div>
+          <h3>Best Digital Story Award</h3>
+          <p>SUMMER 2025</p>
+        </article>
+
+        <article class="award-card reveal">
+          <div class="award-icon">★</div>
+          <h3>Best News Asst. Report Award</h3>
+          <p>SUMMER 2025</p>
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CV VIEWER -->
+  <section class="cv-section" id="cv">
+
+    <div class="container">
+
+      <div class="cv-heading reveal">
+
+        <div>
+          <p class="eyebrow">MY PROFESSIONAL DOCUMENT</p>
+          <h2>Curriculum <span>Vitae.</span></h2>
+          <p>
+            Explore my professional background, experience,
+            education and qualifications.
+          </p>
+        </div>
+
+        <a
+          href="assets/pdf/CV.pdf"
+          class="button button-primary"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          VIEW / DOWNLOAD CV <span>↗</span>
+        </a>
+
+      </div>
+
+      <div class="cv-viewer reveal">
+
+        <iframe
+          src="assets/pdf/CV.pdf#toolbar=1&navpanes=0&view=FitH"
+          title="MD. Shamim Hossain CV"
+          loading="lazy"
+        ></iframe>
+
+      </div>
+
+      <p class="cv-fallback">
+        If the CV does not appear above,
+        <a href="assets/pdf/CV.pdf" target="_blank" rel="noopener noreferrer">
+          click here to open it directly.
+        </a>
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <div class="container footer-inner">
+
+      <a href="index.html" class="brand">
+        SOHAG<span>.</span>
+      </a>
+
+      <p>
+        © <span id="current-year"></span>
+        MD. Shamim Hossain (Sohag). All Rights Reserved.
+      </p>
+
+      <a href="#" class="back-to-top">
+        BACK TO TOP ↑
+      </a>
+
+    </div>
+
+  </footer>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
+
