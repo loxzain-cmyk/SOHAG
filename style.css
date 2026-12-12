@@ -1713,3 +1713,23 @@ p {
 }
 
 }
+/* REPORTER MICROPHONE CURSOR */
+html,
+body,
+body * {
+    cursor: url("assets/images/reporter-mic.png") 12 12, auto !important;
+}
+
+/* Text input হলে normal text cursor */
+input,
+textarea,
+[contenteditable="true"] {
+    cursor: text !important;
+}
+
+/* Clickable elements */
+a,
+button,
+.menu-toggle {
+    cursor: url("assets/images/reporter-mic.png") 12 12, pointer !important;
+}
